@@ -1,9 +1,23 @@
 /* Keep the search, contact links and shopping controls on one sticky row. */
 @media (min-width:1101px) {
+  header.ks-shell-header .ks-shell-utility-contact a.ks-shell-utility-email {
+    gap:5px;
+    white-space:nowrap;
+  }
+  header.ks-shell-header .ks-shell-utility-email::before {
+    content:"";
+    width:15px;
+    height:15px;
+    flex:none;
+    background:currentColor;
+    --envelope:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='2.5' y='4.75' width='19' height='14.5' rx='2.4'/%3E%3Cpath d='m3.3 6 7.5 6a2 2 0 0 0 2.4 0l7.5-6'/%3E%3C/svg%3E");
+    -webkit-mask:var(--envelope) center / contain no-repeat;
+    mask:var(--envelope) center / contain no-repeat;
+  }
   header.ks-shell-header.ks-shell-header--two-row[data-compact] {
     top:calc(0px - var(--ks-row-shift,36px))!important;
     box-shadow:0 3px 12px rgb(22 46 70 / 8%)!important;
-    --ks-contact-space:clamp(162px,13.2vw,180px);
+    --ks-contact-space:clamp(174px,14vw,190px);
   }
   header.ks-shell-header[data-compact] :is(.ks-shell-city-trigger--desktop,.ks-shell-utility-links) {
     visibility:hidden;
@@ -19,15 +33,16 @@
     align-self:center;
     display:flex;
     flex-direction:column;
-    align-items:center;
+    align-items:flex-start;
     justify-content:center;
     gap:2px;
-    width:calc(var(--ks-contact-space) - 16px);
+    width:max-content;
+    margin-inline-end:4px;
     font-variant-numeric:tabular-nums;
   }
   html body header.ks-shell-header[data-compact] .header-tools .ks-shell-utility-contact a.header-phone {
     font-size:clamp(14px,1.14vw,15.5px)!important;
-    font-weight:700!important;
+    font-weight:400!important;
     line-height:1.28!important;
     min-height:21px!important;
     gap:5px!important;
