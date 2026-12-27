@@ -75,6 +75,12 @@
     const ids=read('favorite',[]);
     return Array.isArray(ids)?ids.filter(x=>/^\d+$/.test(x)):[];
   }
+  window.klimatPreviewPage=async(page,pageSize)=>{
+    const db=await catalog();
+    const list=matches(db,document.body.dataset.storeRoute,new URLSearchParams(location.search));
+    const ids=list.slice((page-1)*pageSize,page*pageSize).map(p=>p.id);
+    return {cards:await cards(ids),total:list.length,pageSize};
+  };
   const favoriteCounter=n=>'<li id="little-favorite"><span class="header-actions__counter">'+n+'</span></li>';
   const safePath=u=>u.origin===location.origin && u.pathname.startsWith(base) && !/\.php(?:\/|$)/i.test(u.pathname);
   window.fetch = async (target,options={})=>{
@@ -251,11 +257,12 @@
         const nums=[...new Set([1,page-2,page-1,page,page+1,page+2,pages].filter(x=>x>=1&&x<=pages))].sort((a,b)=>a-b);
         nums.forEach((v,i)=>{
           if(i&&nums[i-1]<v-1)nav.append(node('span','…'));
-          if(v===page){const at=node('span','Страница '+v);at.setAttribute('aria-current','page');nav.append(at);}
+          if(v===page){const at=node('span','Страница '+v);at.setAttribute('aria-current','page');nav.append(at,document.createTextNode('\n'));}
           else {const next=new URLSearchParams(params);next.set('page',v);nav.append(link(v,base.slice(0,-1)+path+'?'+next,'btn secondary'));}
         });
         grid.after(nav);
       }
+      document.dispatchEvent(new CustomEvent('ks:catalog:replace',{detail:{root:grid}}));
       document.dispatchEvent(new CustomEvent('ks:catalog:append',{detail:{root:grid}}));updateFavs();
     } finally {grid.removeAttribute('aria-busy');grid.classList.remove('ks-preview-loading');}
   }
@@ -310,6 +317,7 @@
     if(target.matches('a[href="#"]')&&target.closest('.ks-preview-basket'))block(e);
   },true);
   window.addEventListener('pageshow',()=>{counters();updateFavs()});
+  document.addEventListener('ks:catalog:append',updateFavs);
   window.addEventListener('storage',e=>{if(e.key?.startsWith('klimat5ervis.preview.')){counters();updateFavs();if(location.pathname===bag)renderCart();}});
   document.addEventListener('readystatechange',()=>{
     if(document.readyState==='interactive')initializeForm(new URLSearchParams(location.search));
