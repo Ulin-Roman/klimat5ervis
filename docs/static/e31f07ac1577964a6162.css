@@ -1,0 +1,20 @@
+
+					/* Messenger launcher — isolated from the header and checkout controls. */
+					#ks-messenger-widget{--ks-chat-offset:0px;position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px) + var(--ks-chat-offset));z-index:998;font:600 14px/1.3 "Open Sans",Arial,sans-serif}
+					#ks-messenger-widget *{box-sizing:border-box}
+					#ks-messenger-widget .ks-chat-toggle{display:flex;align-items:center;justify-content:center;width:60px;height:60px;padding:0;border:0;border-radius:50%;color:#fff;background:#0089c9;box-shadow:0 6px 24px #036b9b40;cursor:pointer;transition:background .18s,transform .18s}
+					#ks-messenger-widget .ks-chat-toggle:hover{background:#0373a7;transform:translateY(-2px)}
+					#ks-messenger-widget .ks-chat-toggle svg{width:40px;height:40px;display:block}
+					#ks-messenger-widget .ks-chat-close{display:none}
+					#ks-messenger-widget .ks-chat-toggle[aria-expanded="true"] .ks-chat-bubble{display:none}
+					#ks-messenger-widget .ks-chat-toggle[aria-expanded="true"] .ks-chat-close{display:block}
+					#ks-messenger-widget .ks-chat-panel{position:absolute;right:0;bottom:74px;display:flex;flex-direction:column;gap:10px;width:60px;max-width:calc(100vw - 32px);max-height:calc(100vh - 120px - var(--ks-chat-offset));max-height:calc(100dvh - 120px - var(--ks-chat-offset));overflow:auto;padding:4px;animation:ks-chat-in .18s ease-out}
+					#ks-messenger-widget .ks-chat-panel[hidden]{display:none!important}
+					#ks-messenger-widget .ks-chat-link{display:flex;align-items:center;justify-content:center;gap:0;min-height:48px;color:#183342;text-decoration:none;flex-shrink:0;border-radius:26px;outline-offset:0}
+					#ks-messenger-widget .ks-chat-logo{display:flex;align-items:center;justify-content:center;flex:0 0 48px;width:48px;height:48px;border-radius:0;background:transparent;box-shadow:none}
+					#ks-messenger-widget .ks-chat-logo img,#ks-messenger-widget .ks-chat-logo svg{display:block;width:44px;height:44px;max-width:none}
+					#ks-messenger-widget .ks-chat-toggle:focus-visible,#ks-messenger-widget .ks-chat-link:focus-visible{outline:3px solid #f5bd27;outline-offset:3px}
+					@keyframes ks-chat-in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+					@media(max-width:600px){#ks-messenger-widget{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--ks-chat-offset))}#ks-messenger-widget .ks-chat-toggle{width:56px;height:56px}#ks-messenger-widget .ks-chat-panel{bottom:68px}}
+					@media(prefers-reduced-motion:reduce){#ks-messenger-widget .ks-chat-panel{animation:none}#ks-messenger-widget .ks-chat-toggle{transition:none}}
+				

@@ -1,0 +1,16 @@
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main{font:400 14px/1.55 Arial,Helvetica,sans-serif;color:#334755}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main > p,body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main > div:not(#tabs-2),body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main > div:not(#tabs-2) p,body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main > .ks-details-benefits li,body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main > .ks-details-benefits li p{max-width:none;font-family:inherit;font-size:14px;line-height:1.55}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main :is(p,li,span){font-family:inherit}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main > p,body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main > div:not(#tabs-2) p{margin:0 0 12px}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main h2,body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main h3{font:700 18px/1.4 Arial,Helvetica,sans-serif;margin:28px 0 12px}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main #tabs-2 h2,
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main #tabs-2 h2 :is(strong,b,[style*="font-weight" i],[style*="font:" i],[style*="font :" i]),
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main :is(h1,h2,h3,h4,h5,h6,strong,b,[style*="font-weight" i],[style*="font:" i],[style*="font :" i]):not(#tabs-2 *),
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-aside .ks-details-brand h3,
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-aside .ks-details-brand h3 :is(strong,b,[style*="font-weight" i],[style*="font:" i],[style*="font :" i]){font-weight:400!important}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main .ks-details-benefits{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main ul{display:block;list-style:disc outside;margin:0 0 24px;padding:0 0 0 20px}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main ul > li{display:list-item;list-style:disc outside;padding:0 0 0 2px;margin:0 0 6px}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main ul > li::marker{color:#0d6efd;font-size:.85em}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main > .ks-details-benefits li{margin:0 0 6px}
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main .ks-details-benefits li::before{content:none}

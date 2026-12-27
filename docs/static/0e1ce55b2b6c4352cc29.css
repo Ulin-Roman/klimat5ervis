@@ -1,0 +1,4 @@
+/* Product preview sizing: preserve aspect ratio, crop only visually empty margins. */
+main article.product > a.product-image {overflow:hidden;}
+main article.product > a.product-image > img {object-fit:contain!important;object-position:center!important;}
+main article.product > a.product-image > img.ks-preview-normalized {transform:translate(var(--ks-preview-x,0px),var(--ks-preview-y,0px)) scale(var(--ks-preview-zoom,1))!important;transform-origin:center center!important;transition:none!important;}

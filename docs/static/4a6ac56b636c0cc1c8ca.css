@@ -1,0 +1,126 @@
+/* Shared form surfaces: soft fill, rounded corners, no permanent border. */
+body :is(form, #main, #main-content, .ks-modern-main, .ks-drawer, .modal, .ks-modal) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]), textarea, select) {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background-color: #f2f6fa !important;
+  box-shadow: none !important;
+}
+body :is(form, #main, #main-content, .ks-modern-main, .ks-drawer, .modal, .ks-modal) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]), textarea, select):focus {
+  background-color: #eaf1f8 !important;
+  outline: 2px solid #98bfe9;
+  outline-offset: 2px;
+}
+:is(#main, #main-content, body) .ks-field-native { display: none !important; }
+:is(#main, #main-content, body) .ks-field-select {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: #263f53;
+  font: inherit;
+  text-align: left;
+}
+:is(#main, #main-content, body) .ks-field-trigger {
+  appearance: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 13px 14px;
+  border: 0 !important;
+  border-radius: 12px;
+  background: #f2f6fa;
+  box-shadow: none;
+  color: #263f53;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+:is(#main, #main-content, body) .ks-field-trigger > span { display: block; margin: 0; color: inherit; font: inherit; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:is(#main, #main-content, body) .ks-field-trigger:hover,
+:is(#main, #main-content, body) .ks-field-trigger[aria-expanded="true"] { background: #eaf1f8; }
+:is(#main, #main-content, body) .ks-field-trigger:focus-visible { outline: 2px solid #98bfe9; outline-offset: 2px; }
+:is(#main, #main-content, body) .ks-field-trigger svg { display: block; width: 14px; height: 14px; flex: none; transition: transform .16s ease; }
+:is(#main, #main-content, body) .ks-field-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+:is(#main, #main-content, body) .ks-field-menu {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: block;
+  min-width: 100%;
+  max-height: min(var(--ks-field-menu-max-height, 380px), 50vh);
+  padding: 6px;
+  border: 0;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 10px 38px rgb(24 49 74 / 16%);
+  overflow: hidden;
+}
+:is(#main, #main-content, body) .ks-field-select.is-above .ks-field-menu { top: auto; bottom: calc(100% + 8px); }
+:is(#main, #main-content, body) .ks-field-menu[hidden], :is(#main, #main-content, body) .ks-field-option[hidden] { display: none !important; }
+:is(#main, #main-content, body) .ks-field-list {
+  display: block;
+  overflow: auto;
+  max-height: min(290px, 36vh, calc(var(--ks-field-menu-max-height, 380px) - 68px));
+  scrollbar-width: thin;
+  scrollbar-color: #c9d6e1 transparent;
+  overscroll-behavior: contain;
+}
+:is(#main, #main-content, body) .ks-field-option {
+  box-sizing: border-box;
+  display: block;
+  padding: 11px 12px;
+  border-radius: 9px;
+  color: #314c61;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  white-space: normal;
+  cursor: pointer;
+}
+:is(#main, #main-content, body) .ks-field-option[aria-selected="true"] { background: #f0f6ff; color: #0d62cf; font-weight: 600; }
+:is(#main, #main-content, body) .ks-field-option:hover, :is(#main, #main-content, body) .ks-field-option.is-active { background: #eaf2ff; color: #0d62cf; }
+:is(#main, #main-content, body) .ks-field-menu .ks-field-search {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  margin: 0 0 6px;
+  padding: 9px 11px;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: #f2f6fa !important;
+  color: #263f53;
+  font: inherit;
+  font-size: 14px !important;
+  line-height: 1.4;
+  box-shadow: none !important;
+}
+:is(#main, #main-content, body) .ks-field-menu .ks-field-search:focus { outline: 0; background: #eaf1f8 !important; }
+:is(#main, #main-content, body) .ks-field-empty { display: block; padding: 12px; color: #758697; font-size: 14px; font-weight: 400; }
+:is(#main, #main-content, body) .ks-field-empty[hidden] { display: none !important; }
+:is(#main, #main-content, body) .ks-field-group { display: block; padding: 8px 12px 4px; color: #758697; font-size: 12px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  :is(#main, #main-content, body) .ks-field-trigger, :is(#main, #main-content, body) .ks-field-trigger svg { transition: none; }
+}
+
+:is(#main, #main-content, body) .ks-field-select :is(.ks-field-menu, .ks-field-list, .ks-field-option, .ks-field-empty) { margin: 0; }
+:is(#main, #main-content, body) .ks-field-search[hidden] { display: none !important; }
+:is(#main, #main-content, body) .ks-field-option[aria-disabled="true"] { opacity: .45; cursor: default; }
+:is(#main, #main-content, body) .ks-field-trigger:disabled { opacity: .55; cursor: default; }
+:is(#main, #main-content, body) .ks-field-select[hidden] { display: none !important; }
+:is(#main, #main-content, body) :is(.ks-field-select, .ks-field-menu, .ks-field-list, .ks-field-trigger) { font-weight: 400; }
+:is(#main, #main-content, body) .ks-field-menu .ks-field-search { font-weight: 400 !important; }
+:is(#main, #main-content, body) .ks-field-menu .ks-field-search:focus { outline: 0 !important; }

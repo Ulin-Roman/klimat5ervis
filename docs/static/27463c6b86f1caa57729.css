@@ -1,0 +1,20 @@
+
+#main-content .ks-pdp-buy-box .ks-personal-discount{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;grid-area:4/1/5/-1;min-width:0;min-height:44px;text-align:left;color:#263b4a;font:400 14px/1.5 Arial,Helvetica,sans-serif;letter-spacing:normal}
+#main-content .ks-personal-discount a.callibri-phone{display:inline-flex;align-items:center;justify-content:flex-start;gap:.26em;color:inherit;white-space:nowrap;font:inherit;letter-spacing:inherit;border:0;text-decoration:none}
+#main-content .ks-personal-discount a::before{content:"";flex:none;width:1.1em;height:1.1em;background-color:currentColor;--ks-handset:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M7 3h3l2 5-2 2c1 2 2 3 4 4l2-2 5 2v3c0 2-2 4-4 3C9 19 5 15 3 7 2 5 5 3 7 3Z'/%3E%3C/svg%3E");-webkit-mask:var(--ks-handset);mask:var(--ks-handset)}
+#main-content .ks-personal-discount a::after{position:absolute;content:"";inset:0}
+#main-content .ks-personal-discount a.callibri-phone:is(:hover,:focus-visible){color:#0d6efd;text-decoration:underline;text-underline-offset:2px}
+@supports (container-type:inline-size) and selector(:has(>div)){
+#main-content .ks-pdp-buy-box:has(>.product-card__buttons>.ks-personal-discount){container:ks-offer/inline-size}
+@container ks-offer (min-width:275px){
+#main-content .ks-pdp-buy-box>.product-card__buttons:has(>.ks-personal-discount){grid-template-columns:132px minmax(0,1fr)!important;column-gap:clamp(3px,100cqi - 275px,10px)!important}
+#main-content .ks-pdp-buy-box .product-card__buttons>.nice-number{align-self:center}
+#main-content .ks-pdp-buy-box .ks-personal-discount{grid-area:1/2/2/3}
+}
+@container ks-offer (width < 275px){
+#main-content .ks-pdp-buy-box .product-card__buttons>.nice-number{grid-column:1/-1;justify-self:center}
+#main-content .ks-pdp-buy-box .ks-personal-discount{grid-row:2}
+#main-content .ks-pdp-buy-box .product-card__buttons:has(>.ks-personal-discount)>a.product-card__button{grid-row:3}
+#main-content .ks-pdp-buy-box .product-card__buttons:has(>.ks-personal-discount)>button.product-card__button--buy{grid-row:4}
+}
+}

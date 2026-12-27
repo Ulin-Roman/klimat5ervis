@@ -1,0 +1,309 @@
+/* Catalog paging only. Header and footer navigation keep their own styles. */
+#main .layout > section > .ks-catalog-paging {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  margin:24px 0 32px;
+  padding:0;
+}
+#main .layout > section > .ks-catalog-paging[hidden] {
+  display:none!important;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-loadmore {
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  min-height:50px;
+  margin:0;
+  padding:12px 20px;
+  border:1px solid #d4dfe8;
+  border-radius:12px;
+  background:#fff;
+  color:#304658;
+  box-shadow:0 1px 3px rgba(24,44,55,.07);
+  font:600 16px/1.4 Arial,Helvetica,sans-serif;
+  text-align:center;
+  white-space:normal;
+  cursor:pointer;
+  transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-loadmore:not(:disabled):hover {
+  border-color:transparent;
+  background:#fff;
+  color:#304658;
+  box-shadow:0 4px 16px rgb(24 44 55 / 15%);
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-loadmore:disabled,
+#main .layout > section > .ks-catalog-paging .ks-catalog-loadmore[aria-busy="true"] {
+  opacity:.7;
+  cursor:progress;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-loadmore[hidden] {
+  display:none!important;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-loadmore:focus-visible,
+#main .layout > section > .ks-catalog-paging .ks-catalog-page:focus-visible {
+  outline:3px solid #0d6efd;
+  outline-offset:3px;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-pages {
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  width:100%;
+  min-width:0;
+  margin:16px 0 0;
+  padding:0;
+  border:0;
+  background:transparent;
+  font:400 16px/1.25 Arial,Helvetica,sans-serif;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-page {
+  box-sizing:border-box;
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  min-width:44px;
+  height:44px;
+  min-height:44px;
+  margin:0;
+  padding:0 4px;
+  border:1px solid transparent;
+  border-radius:50%;
+  background:transparent;
+  color:#304658;
+  font:inherit;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background-color .15s,color .15s;
+}
+#main .layout > section > .ks-catalog-paging a.ks-catalog-page:hover {
+  background:#eef5ff;
+  color:#0b5ed7;
+  text-decoration:none;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-page.is-current,
+#main .layout > section > .ks-catalog-paging .ks-catalog-page[aria-current="page"] {
+  border-color:#0d6efd;
+  background:#0d6efd;
+  color:#fff;
+  font-weight:700;
+  cursor:default;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-gap {
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  min-width:20px;
+  min-height:44px;
+  margin:0;
+  padding:0 2px;
+  color:#617283;
+  font:inherit;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-page--prev svg,
+#main .layout > section > .ks-catalog-paging .ks-catalog-page--next svg {
+  display:block;
+  flex:none;
+  width:18px;
+  height:18px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-paging-status {
+  margin:12px 0 0;
+  padding:0;
+  color:#536874;
+  font:400 16px/1.5 Arial,Helvetica,sans-serif;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-paging-status:empty {
+  display:none;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-paging-status.is-error {
+  color:#b42318;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-next-link {
+  display:block;
+  width:max-content;
+  max-width:100%;
+  margin:10px auto 0;
+  padding:4px 0;
+  color:#0b5ed7;
+  font:400 16px/1.5 Arial,Helvetica,sans-serif;
+  text-align:center;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-next-link[hidden] {
+  display:none!important;
+}
+#main .layout > section > .ks-catalog-paging .ks-catalog-next-link:focus-visible {
+  outline:3px solid #0d6efd;
+  outline-offset:3px;
+}
+
+/* Native HostCMS pagination retains its original controls and destinations. */
+#main-content .pagination.ks-catalog-pages--native {
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  width:100%;
+  min-width:0;
+  margin:24px 0 32px;
+  padding:0;
+  list-style:none;
+  font:400 16px/1.25 Arial,Helvetica,sans-serif;
+}
+#main-content .pagination.ks-catalog-pages--native > li {
+  display:block;
+  float:none;
+  margin:0;
+  padding:0;
+  border:0;
+  list-style:none;
+}
+#main-content .pagination.ks-catalog-pages--native > a:not(#id_next),
+#main-content .pagination.ks-catalog-pages--native > span,
+#main-content .pagination.ks-catalog-pages--native > li > a,
+#main-content .pagination.ks-catalog-pages--native > li > span {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  min-width:44px;
+  min-height:44px;
+  margin:0;
+  padding:8px 12px;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:transparent;
+  color:#304658;
+  font:inherit;
+  text-decoration:none;
+  white-space:nowrap;
+}
+#main-content .pagination.ks-catalog-pages--native a:hover,
+#main-content .pagination.ks-catalog-pages--native a:focus-visible {
+  background:#eef5ff;
+  color:#0b5ed7;
+  text-decoration:none;
+}
+#main-content .pagination.ks-catalog-pages--native a:focus-visible {
+  outline:3px solid #0d6efd;
+  outline-offset:3px;
+}
+#main-content .pagination.ks-catalog-pages--native [aria-current="page"],
+#main-content .pagination.ks-catalog-pages--native > .active > a,
+#main-content .pagination.ks-catalog-pages--native > .active > span,
+#main-content .pagination.ks-catalog-pages--native > .current,
+#main-content .pagination.ks-catalog-pages--native > .is-current {
+  border-color:#0d6efd;
+  background:#0d6efd;
+  color:#fff;
+  font-weight:700;
+}
+
+@media (max-width:600px) {
+  #main .layout > section > .ks-catalog-paging {
+    margin-top:24px;
+    margin-bottom:28px;
+  }
+  #main .layout > section > .ks-catalog-paging .ks-catalog-pages {
+    gap:2px;
+  }
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page {
+    width:36px;
+    min-width:36px;
+    height:44px;
+    min-height:44px;
+    padding:0 2px;
+  }
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page.is-current,
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page[aria-current="page"] {
+    height:36px;
+    min-height:36px;
+  }
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page--prev,
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page--next {
+    width:44px;
+    min-width:44px;
+    height:44px;
+    min-height:44px;
+  }
+  #main .layout > section > .ks-catalog-paging .ks-catalog-gap {
+    min-width:16px;
+  }
+  #main-content .pagination.ks-catalog-pages--native {
+    gap:2px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #main .layout > section > .ks-catalog-paging .ks-catalog-loadmore,
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page {
+    transition:none;
+  }
+}
+@media (max-width:359px) {
+  #main .layout > section > .ks-catalog-paging .ks-catalog-pages {
+    font-size:15px;
+  }
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page {
+    width:32px;
+    min-width:32px;
+    padding:0;
+  }
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page.is-current,
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page[aria-current="page"] {
+    height:32px;
+    min-height:32px;
+  }
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page--prev,
+  #main .layout > section > .ks-catalog-paging .ks-catalog-page--next {
+    width:40px;
+    min-width:40px;
+    height:44px;
+    min-height:44px;
+  }
+}
+
+/* KS 20261210 active page button: visual match to Load more; active only */
+#main .layout > section > .ks-catalog-paging .ks-catalog-page.is-current,
+#main .layout > section > .ks-catalog-paging .ks-catalog-page[aria-current="page"],
+#main-content .pagination.ks-catalog-pages--native [aria-current="page"],
+#main-content .pagination.ks-catalog-pages--native > .active > a,
+#main-content .pagination.ks-catalog-pages--native > .active > span,
+#main-content .pagination.ks-catalog-pages--native > .current,
+#main-content .pagination.ks-catalog-pages--native > .is-current {
+  background:#fff!important; border:1px solid #d4dfe8!important; border-radius:50%!important;
+  color:#111!important; box-shadow:none!important;
+}
+@media (hover:hover) and (pointer:fine) {
+#main .layout > section > .ks-catalog-paging .ks-catalog-page.is-current:hover,
+#main .layout > section > .ks-catalog-paging .ks-catalog-page[aria-current="page"]:hover,
+#main-content .pagination.ks-catalog-pages--native [aria-current="page"]:hover,
+#main-content .pagination.ks-catalog-pages--native > .active > a:hover,
+#main-content .pagination.ks-catalog-pages--native > .active > span:hover,
+#main-content .pagination.ks-catalog-pages--native > .current:hover,
+#main-content .pagination.ks-catalog-pages--native > .is-current:hover {
+    box-shadow:0 2px 8px rgba(24,44,55,.12)!important;
+  }
+}

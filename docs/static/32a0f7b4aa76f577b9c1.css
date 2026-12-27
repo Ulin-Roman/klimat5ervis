@@ -1,0 +1,71 @@
+
+@media (max-width:760px) {
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu.header-nav { overscroll-behavior:contain; }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu > :is(.ks-catalog-nav,.ks-shell-utility-links) { flex:none; }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-catalog-trigger .ks-catalog-chevron { transform:none !important; }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-catalog-nav[open] .ks-catalog-chevron { transform:rotate(180deg) !important; }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu #ks-catalog-panel {
+    position:static; inset:auto; width:100%; max-width:none; margin:5px 0 1px;
+    padding:4px; overflow:visible; border:1px solid #e9eef4; border-radius:10px;
+    box-shadow:none;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu #ks-catalog-panel :is(a.ks-catalog-item > .ks-catalog-label, a.ks-catalog-all) {
+    font-weight:400;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu > .ks-mobile-drawer-contact {
+    box-sizing:border-box; flex:none; margin-top:5px; padding:0 12px 2px;
+    display:grid; gap:0; justify-items:start;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-contact > a {
+    display:flex !important; align-items:center; min-height:44px; padding:0;
+    border:0; border-radius:4px; background:transparent; box-shadow:none;
+    color:#253747 !important; font:600 16px/1.3 Arial,Helvetica,sans-serif;
+    text-decoration:none !important;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-contact > .ks-mobile-drawer-email {
+    font-weight:400; overflow-wrap:anywhere; max-width:100%;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-messengers {
+    display:flex; align-items:center; flex-wrap:wrap; gap:0; margin-inline-start:-9px;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-messengers > a {
+    box-sizing:border-box; display:grid; place-items:center; width:44px; height:44px;
+    border:0; border-radius:8px; background:transparent; box-shadow:none;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-messengers img {
+    display:block; width:26px; height:26px; max-width:100%; object-fit:contain;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-contact a:focus-visible {
+    outline:2px solid #304c5d; outline-offset:2px;
+  }
+  main.info-page .info-sidebar .info-nav > a[href="/klimat5ervis/company/"] {
+    white-space:nowrap; padding-inline:4px;
+  }
+  .ks-shell-header.modern-shared-header .header-tools :is(.ks-shell-favorite-slot a, .ks-shell-cart-slot a, .header-menu-toggle) {
+    background:transparent !important; box-shadow:none !important;
+  }
+  .ks-shell-header.modern-shared-header .header-tools :is(.ks-shell-favorite-slot a, .ks-shell-cart-slot a, .header-menu-toggle):focus-visible {
+    outline:2px solid #304c5d; outline-offset:2px;
+  }
+}
+@media (max-width:360px) {
+  main.info-page .info-sidebar .info-nav > a[href="/klimat5ervis/company/"] {
+    font-size:clamp(13px, 4.15vw, 15px); padding-inline:2px;
+  }
+}
+@media (min-width:1101px) {
+  .ks-shell-header.modern-shared-header #ks-modern-menu #ks-catalog-panel :is(a.ks-catalog-item > .ks-catalog-label, a.ks-catalog-all) {
+    font-weight:400;
+  }
+}
+/* Fit the existing questions panel to the native content column on every route that has it. */
+body.ks-unified-native #main-content > .container > .feedback {
+  width:100% !important; max-width:none !important; margin-inline:0 !important;
+}
+/* The desktop Catalog button follows the standard blue action hover. */
+@media (min-width:1101px) and (hover:hover) and (pointer:fine) {
+  .ks-shell-header.modern-shared-header #ks-modern-menu .ks-catalog-nav > summary.ks-catalog-trigger:hover {
+    background-color:var(--ks-action-hover,#0b5ed7) !important;
+    border-color:var(--ks-action-hover,#0b5ed7) !important;
+  }
+}

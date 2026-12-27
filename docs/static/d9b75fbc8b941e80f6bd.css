@@ -1,0 +1,113 @@
+/* Cookie notice presentation matched to romanulin.ru/css/privacy.css.
+   The existing notice, saved choice and analytics remain authoritative. */
+#alert-fz { display:none !important; }
+
+#ks-cookie-notice[hidden],
+#ks-cookie-notice #ks-cookie-details[hidden] { display:none !important; }
+
+#ks-cookie-notice {
+  position:fixed;
+  z-index:1200;
+  inset:auto max(16px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left));
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  box-sizing:border-box;
+  width:auto;
+  max-width:540px;
+  max-height:70vh;
+  max-height:70dvh;
+  margin:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:14px 16px;
+  color:#dbe8f7;
+  background:#071a32;
+  border:1px solid rgba(157,195,229,.22);
+  border-radius:14px;
+  box-shadow:0 12px 36px rgba(0,5,24,.35);
+  font:14px/1.5 "Open Sans",Tahoma,sans-serif;
+}
+
+#ks-cookie-notice .ks-cookie-copy {
+  min-width:0;
+  flex:1 1 0%;
+  overflow-wrap:anywhere;
+}
+
+#ks-cookie-notice .ks-cookie-copy p {
+  display:inline;
+  margin:0;
+  color:inherit;
+  font:inherit;
+}
+
+#ks-cookie-notice .ks-cookie-details-toggle {
+  display:inline;
+  min-height:0;
+  margin:0 0 0 4px;
+  padding:0;
+  color:#26b9ff !important;
+  background:transparent !important;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  font:inherit;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  cursor:pointer;
+}
+
+#ks-cookie-notice .ks-cookie-dismiss {
+  flex:0 0 auto;
+  min-height:36px;
+  margin:0;
+  padding:6px 12px;
+  color:#fff !important;
+  background:linear-gradient(145deg,#299de9,#1766d8) !important;
+  border:1px solid rgba(178,231,255,.55) !important;
+  border-radius:8px;
+  box-shadow:none;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .18s ease,filter .18s ease,border-color .18s ease;
+}
+
+#ks-cookie-notice .ks-cookie-dismiss:hover {
+  filter:brightness(1.12);
+  border-color:rgba(157,211,255,.65) !important;
+}
+
+#ks-cookie-notice .ks-cookie-dismiss:active { transform:scale(.97); }
+
+#ks-cookie-notice :focus-visible {
+  outline:2px solid #26b9ff !important;
+  outline-offset:3px;
+}
+
+#ks-cookie-notice #ks-cookie-details {
+  flex:1 0 100%;
+  margin:0;
+  padding-top:10px;
+  border-top:1px solid rgba(157,195,229,.22);
+  color:#dbe8f7;
+  font:inherit;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+@media (max-width:680px) {
+  #ks-cookie-notice { display:block; padding:12px 14px; }
+  #ks-cookie-notice .ks-cookie-dismiss {
+    display:block;
+    min-height:40px;
+    margin:10px 0 0 auto;
+  }
+  #ks-cookie-notice #ks-cookie-details { margin-top:12px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #ks-cookie-notice .ks-cookie-dismiss { transition:none; }
+}

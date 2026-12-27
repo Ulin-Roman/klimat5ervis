@@ -1,0 +1,1 @@
+(function(){var bar=document.getElementById('ks-newyear-2026');if(!bar)return;var key='ks-newyear-2026-closed';try{if(sessionStorage.getItem(key)==='1'){bar.hidden=true;return;}}catch(e){}var button=bar.querySelector('.ks-newyear-close');if(button)button.addEventListener('click',function(){bar.hidden=true;try{sessionStorage.setItem(key,'1');}catch(e){}});})();

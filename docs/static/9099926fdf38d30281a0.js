@@ -1,0 +1,1 @@
+(function(){var filters=document.getElementById('catalog-filters');if(!filters)return;var toggle=filters.querySelector('.filter-toggle');filters.classList.add('filters-ready');toggle.addEventListener('click',function(){var open=filters.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});}());

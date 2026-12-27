@@ -1,0 +1,26 @@
+/* Identical compact photo indicators on the home, recent and analogous product cards. */
+.ks-extra-photo-dots{position:relative!important;z-index:2;display:flex!important;align-items:center;justify-content:center;flex:0 0 24px!important;align-self:stretch;min-width:0;min-height:24px;height:24px;margin:0 0 6px!important;gap:0;white-space:nowrap;order:0}
+.ks-extra-photo-dots>button{appearance:none;-webkit-appearance:none;position:relative;flex:0 0 10px;width:10px;height:24px;min-width:0;min-height:0;display:inline-grid;place-items:center;background:transparent!important;border:0!important;box-shadow:none!important;outline-offset:-1px;border-radius:4px;padding:0!important;margin:0!important;cursor:pointer;touch-action:manipulation}
+.ks-extra-photo-dots>button::before{content:'';display:block;border-radius:50%;width:4px;height:4px;background:#cbd3d9;transition:background .12s ease}
+.ks-extra-photo-dots>button[aria-pressed="true"]::before{background:#65737f}
+.ks-extra-photo-dots>button:disabled{display:none!important}
+.ks-extra-photo-dots>button:focus-visible{outline:2px solid #0b6ef9}
+main article.product > a.product-image:has(+.ks-extra-photo-dots){margin-bottom:0!important}
+body.ks-unified-native #main-content .additional-goods--watched .product-item__img-box:has(+.ks-extra-photo-dots){margin-bottom:0!important}
+body.ks-unified-native #main-content .additional-goods--watched .product-item__body>.ks-extra-photo-dots{margin:0 0 5px!important;order:0!important;flex:0 0 24px!important}
+/* Analog cards mirror the actual recently viewed sale style and remain directly purchasable. */
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-card{display:flex!important;flex-direction:column!important;min-width:0;gap:0;overflow:visible}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-top{display:flex;align-items:center;justify-content:flex-start;min-height:29px;height:29px;flex:0 0 29px;margin:0 0 5px;order:0}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-sale{display:inline-flex;align-items:center;margin:0;padding:4px 7px;border:0;border-radius:5px;background:#d00000;color:#fff;font:700 11px/1.2 Arial,Helvetica,sans-serif;white-space:nowrap;text-transform:uppercase}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-photo{margin:0!important;order:0;flex-shrink:0}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-card>.ks-extra-photo-dots{order:0;flex:0 0 24px!important;margin:0 0 5px!important}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-purchase{display:block!important;order:0;min-height:43px!important;margin:0 0 6px!important;flex:0 0 auto}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-price{display:flex!important;align-items:baseline;align-content:flex-start;flex-wrap:wrap;column-gap:6px;row-gap:2px;white-space:normal!important;min-height:35px;margin:0!important;font-size:clamp(17px,1.45vw,20px)!important;font-weight:700;line-height:1.2}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-price-current{white-space:nowrap;text-decoration:none!important;color:#213448}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-price--sale .ks-pdp-analog-price-current{color:#c90000!important}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-price-old{color:#35434d!important;font-size:clamp(12px,1vw,15px)!important;font-weight:400!important;line-height:1.25!important;white-space:nowrap;text-decoration:line-through!important}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-name{order:1!important;margin:0 0 10px!important;line-height:1.35}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-card>.ks-pdp-analog-cart{order:3!important;position:relative;z-index:3;display:flex!important;justify-content:center;align-items:center;gap:5px;box-sizing:border-box;height:40px;min-height:40px;width:100%!important;flex:0 0 40px!important;margin-top:auto!important;border:0!important;border-radius:8px;background:#0b6ef9!important;color:#fff!important;opacity:1!important;pointer-events:auto!important;font:700 13px/1.1 Arial,Helvetica,sans-serif;text-decoration:none!important}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-card>.ks-pdp-analog-cart:hover{background:#0b5ed7!important}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-card>.ks-pdp-analog-cart svg{display:none}
+@media(max-width:768px){.ks-extra-photo-dots>button{width:18px;flex-basis:18px}body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-top{height:26px;min-height:26px;flex-basis:26px;margin-bottom:4px}body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-sale{font-size:10px;padding:3px 4px}body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-purchase{min-height:38px!important}}

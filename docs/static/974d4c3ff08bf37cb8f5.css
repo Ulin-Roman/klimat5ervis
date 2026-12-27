@@ -1,0 +1,26 @@
+
+@media(max-width:760px){
+#main-content .container>.breadcrumbs:has(+[data-ks-product-card]){display:none!important}
+header.ks-shell-header.ks-shell-header--two-row .header-tools>.ks-shell-utility-contact>.header-phone{display:inline-flex!important}
+#ks-modern-menu>.ksf-mobile-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;min-width:0;flex:none}
+#ks-modern-menu .ksf-mobile-tools>:is(div,ul),#ks-modern-menu .ksf-mobile-tools>ul>li{display:block!important;position:static!important;padding:0!important;margin:0!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;list-style:none}
+#ks-modern-menu .ksf-mobile-tools a[title]{display:flex!important;position:relative!important;flex-direction:column;align-items:center!important;justify-content:center!important;gap:3px!important;width:100%!important;min-width:0!important;max-width:none!important;height:63px!important;box-sizing:border-box;padding:0!important;border:1px solid #e9eef4!important;border-radius:10px!important;background:#f6f8fb!important;color:#253747!important;text-decoration:none!important}
+#ks-modern-menu .ksf-mobile-tools a[title]::after{content:attr(title);display:block;font:600 12px/15px Arial,Helvetica,sans-serif;letter-spacing:normal;color:inherit}
+#ks-modern-menu .ksf-mobile-tools .header-actions__text{display:none!important}
+#ks-modern-menu .ksf-mobile-tools .header-actions__icon-box{position:relative!important;display:grid!important;place-items:center;padding:0!important;margin:0!important;width:23px!important;height:23px!important}
+#ks-modern-menu .ksf-mobile-tools .header-actions__icon-box>svg{display:block!important;width:22px!important;height:22px!important;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#ks-modern-menu .ksf-mobile-tools .header-actions__icon-box>svg.header-actions__icon[fill]{fill:currentColor!important;stroke:none!important}
+#ks-modern-menu .ksf-mobile-tools .header-actions__counter{position:absolute!important;display:flex!important;align-items:center;justify-content:center;top:-5px!important;right:auto!important;left:17px!important;min-width:16px!important;width:auto!important;height:16px!important;margin:0!important;padding:0 3px!important;box-sizing:border-box;font:700 10px/16px Arial,Helvetica,sans-serif!important;color:#fff!important;background:#096ad5!important;border-radius:12px!important;transform:none!important}
+}
+@supports (container-type:inline-size) and selector(:has(>div)){
+body.ks-unified-native #main-content [data-ks-product-card] .ks-pdp-buy-box>.product-card__buttons:has(>.ks-personal-discount){grid-template-columns:clamp(90px,calc(46cqi - 18px),132px) minmax(0,1fr)!important;column-gap:clamp(5px,calc(7cqi - 12px),10px)!important}
+body.ks-unified-native #main-content [data-ks-product-card] .ks-pdp-buy-box>.product-card__buttons:has(>.ks-personal-discount)>.nice-number{grid-area:1/1/2/2;justify-self:start;align-self:center;grid-template-columns:repeat(3,minmax(0,1fr));width:100%!important;min-width:0!important}
+body.ks-unified-native #main-content [data-ks-product-card] .ks-pdp-buy-box>.product-card__buttons:has(>.ks-personal-discount)>.nice-number>:is(#item-quantity,button){width:100%!important;min-width:0!important;padding-inline:0!important}
+#main-content [data-ks-product-card] .ks-pdp-buy-box>.product-card__buttons>.ks-personal-discount{grid-area:1/2/2/3;align-self:center;container-type:inline-size;height:44px;min-width:0;white-space:nowrap;line-height:1.3}
+#main-content [data-ks-product-card] .ks-pdp-buy-box .ks-personal-discount>span{font-size:min(14px,7.65cqi);white-space:nowrap}
+#main-content [data-ks-product-card] .ks-pdp-buy-box .ks-personal-discount>a.callibri-phone{font-size:min(14px,9.3cqi);white-space:nowrap}
+@container ks-offer (width < 275px){
+#main-content [data-ks-product-card] .ks-pdp-buy-box .product-card__buttons:has(>.ks-personal-discount)>a.product-card__button{grid-row:2}
+#main-content [data-ks-product-card] .ks-pdp-buy-box .product-card__buttons:has(>.ks-personal-discount)>button.product-card__button--buy{grid-row:3}
+}
+}

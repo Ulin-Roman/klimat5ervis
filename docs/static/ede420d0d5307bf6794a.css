@@ -1,0 +1,74 @@
+/* Compact product facts shared by every catalogue product page. */
+#main-content [data-ks-product-card] .ks-pdp-summary--compact > .ks-pdp-summary__heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+#main-content [data-ks-product-card] .ks-pdp-summary--compact .ks-pdp-summary__facts {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+#main-content [data-ks-product-card] .ks-pdp-summary--compact .ks-pdp-summary__facts > div {
+  display: block;
+  padding: 0;
+  margin: 0 0 7px;
+  border: 0;
+  font: 400 14px/1.5 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+#main-content [data-ks-product-card] .ks-pdp-summary--compact .ks-pdp-summary__facts > [data-ks-quick-area-source] {
+  display: none;
+}
+#main-content [data-ks-product-card] .ks-pdp-summary--compact .ks-pdp-summary__facts dt,
+#main-content [data-ks-product-card] .ks-pdp-summary--compact .ks-pdp-summary__facts dd {
+  display: inline;
+  padding: 0;
+  font: inherit;
+}
+#main-content [data-ks-product-card] .ks-pdp-summary--compact .ks-pdp-summary__facts dt {
+  margin: 0 .28em 0 0;
+  color: #586a79;
+}
+#main-content [data-ks-product-card] .ks-pdp-summary--compact .ks-pdp-summary__facts dd {
+  margin: 0;
+  color: #243442;
+}
+#main-content [data-ks-product-card] .ks-pdp-summary--compact > .ks-pdp-all-specs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  min-height: 32px;
+  margin: 0 0 4px;
+  color: #243442;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+}
+#main-content [data-ks-product-card] .ks-pdp-summary--compact > .ks-pdp-all-specs:hover {
+  color: #0756a3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#main-content [data-ks-product-card] .ks-pdp-summary--compact > .ks-pdp-all-specs:focus-visible {
+  outline: 2px solid #0756a3;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+#main-content [data-ks-product-card] .ks-pdp-summary--compact .ks-pdp-all-specs__arrow {
+  font-size: 21px;
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  #main-content [data-ks-product-card] .ks-pdp-summary--compact > .ks-pdp-all-specs {
+    min-height: 44px;
+  }
+}

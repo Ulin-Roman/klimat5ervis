@@ -1,0 +1,29 @@
+
+/* The first tile is flush with the reviews. Keep the viewport width stable as the back button appears. */
+body #tabs-ks-reviews .ks-review-media-strip--overflow .ks-review-media-track{margin-left:0!important;width:auto!important}
+@media(min-width:992px){
+    body #tabs-ks-reviews .ks-review-media-strip--overflow .ks-review-media-track{scroll-padding-left:36px!important}
+    body #tabs-ks-reviews .ks-review-media-strip--overflow:has([data-ks-media-prev]:enabled) .ks-review-media-track{clip-path:inset(0 0 0 34px)}
+}
+body #tabs-ks-reviews .ks-review-media-strip button.ks-review-media-arrow:disabled{visibility:hidden!important;pointer-events:none!important}
+body #tabs-ks-reviews .ks-own-review-summary .ks-own-review-overview{row-gap:2px!important}
+body #tabs-ks-reviews .ks-own-review-sidebar .ks-own-review-summary{row-gap:9px!important}
+body #tabs-ks-reviews article.ks-own-review-card{row-gap:5px!important}
+/* Apply one play position to tiles, review photos and viewer thumbnails. */
+body #tabs-ks-reviews a.ks-film-preview.ks-bsoi-frame .ks-film-button,
+body #tabs-ks-reviews a.ks-film-preview .ks-film-button,
+body .ks-review-media-strip a.ks-film-preview.ks-bsoi-frame .ks-film-button,
+body .ks-review-media-strip a.ks-film-preview .ks-film-button,
+body dialog.ks-review-gallery-dialog .ks-review-gallery-thumbs .ks-review-gallery-thumb .ks-review-gallery-thumb-play{
+    position:absolute!important;inset:50% auto auto 50%!important;translate:none!important;transform:translate(-50%,-50%)!important;margin:0!important;pointer-events:none!important
+}
+body #tabs-ks-reviews a.ks-film-preview.ks-bsoi-frame .ks-film-button,
+body dialog.ks-review-gallery-dialog .ks-review-gallery-thumbs .ks-review-gallery-thumb .ks-review-gallery-thumb-play{
+    background:rgba(13,23,37,.7)!important;color:#fff!important;box-shadow:0 1px 5px #0e233640,inset 0 0 0 1px #ffffff94!important
+}
+body #tabs-ks-reviews a.ks-film-preview.ks-bsoi-frame .ks-film-button{width:36px!important;height:36px!important}
+body #tabs-ks-reviews a.ks-film-preview.ks-bsoi-frame .ks-film-button svg{width:18px!important;height:18px!important}
+body #tabs-ks-reviews a.ks-film-preview.ks-bsoi-frame:is(:hover,:focus-visible) .ks-film-button{background:#096bfe!important}
+body dialog.ks-review-gallery-dialog .ks-review-gallery-thumb .ks-review-gallery-thumb-play{width:26px!important;height:26px!important;font-size:12px!important}
+@media(max-width:575px){body #tabs-ks-reviews a.ks-film-preview.ks-bsoi-frame .ks-film-button{width:31px!important;height:31px!important}}
+body .ks-review-gallery-dialog .ks-review-gallery-canvas .ks-review-gallery-video-fallback{display:none!important}

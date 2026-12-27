@@ -1,0 +1,38 @@
+/* Keep the text of selection controls neutral in every state. */
+body :is(.ks-field-trigger,.ks-field-value,.ks-field-option,.ks-sort-trigger,.ks-sort-option) {
+ color:#111!important;
+}
+body :is(.ks-field-option,.ks-sort-option) > span { color:inherit!important; }
+body :is(.category-links > a,.active-filters a,.ks-pdp-area-choice,.ks-catalog-views button) {
+ color:#111!important;
+}
+body.ks-unified-native #main-content .ks-pdp-tabs.ks-details-ready > ul.product-tabs__head > li > a,
+body.ks-unified-native #main-content .ks-pdp-tabs.ks-details-ready > ul.product-tabs__head > li.ui-tabs-active > a,
+body.ks-unified-native #main-content .ks-pdp-tabs.ks-details-ready > ul.product-tabs__head > li > a:is(:hover,:focus-visible),
+body .product-tabs__head li.ui-tabs-active > a,
+body .product-tabs__head a:is(:hover,:focus-visible) {
+ color:#111!important;
+}
+body .ks-shell-header.modern-shared-header .header-nav a:is(:hover,:focus-visible),
+body .ks-shell-header.modern-shared-header .header-nav .ks-catalog-nav .ks-catalog-item:is(:hover,:focus-visible),
+body .ks-shell-header.modern-shared-header .header-nav .ks-catalog-nav .ks-catalog-all:hover,
+body .ks-shell-header.modern-shared-header .header-nav .ks-catalog-trigger:hover,
+body .ks-shell-header.modern-shared-header .header-nav .ks-catalog-nav[open] > .ks-catalog-trigger,
+body .main-footer__nav a:is(:hover,:focus-visible),
+body .current-menu-item a,
+body #main .filters .reset:is(:hover,:focus-visible) {
+ color:#111!important;
+}
+body #main .ks-catalog-page,
+body #main-content .pagination.ks-catalog-pages--native a,
+body #main-content .pagination.ks-catalog-pages--native span,
+body .pagination__link:is(:hover,:focus-visible) span {
+ color:#111!important;
+}
+/* A light current-page fill keeps black page numbers legible. */
+body #main .ks-catalog-page:is(.is-current,[aria-current="page"]),
+body #main-content .pagination.ks-catalog-pages--native [aria-current="page"],
+body #main-content .pagination.ks-catalog-pages--native > .active > :is(a,span),
+body #main-content .pagination.ks-catalog-pages--native > :is(.current,.is-current) {
+ background:#edeef0!important; border-color:#d7dade!important; color:#111!important;
+}

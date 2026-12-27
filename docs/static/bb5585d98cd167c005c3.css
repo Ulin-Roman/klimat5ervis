@@ -1,0 +1,101 @@
+/* Product favorites: a standalone heart, with the selected state in red. */
+#main .layout > section > .grid > .product > .ks-catalog-favorite,
+#main .layout > section > .grid > .product > .ks-catalog-favorite:hover {
+  width: 44px;
+  height: 44px;
+  top: 5px;
+  right: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #56758d;
+}
+#main .layout > section > .grid > .product > .ks-catalog-favorite svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  transition: color .15s ease, fill .15s ease;
+}
+#main .layout > section > .grid > .product > .ks-catalog-favorite[aria-pressed="true"],
+#main .layout > section > .grid > .product > .ks-catalog-favorite[aria-pressed="true"]:hover {
+  color: #e3364d;
+}
+#main .layout > section > .grid > .product > .ks-catalog-favorite[aria-pressed="true"] svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+#main .ks-catalog-favorite:focus-visible {
+  outline: 2px solid #98bfe9;
+  outline-offset: 1px;
+}
+#main-content .ks-pdp-purchase .product-card__buttons > .product-card__wish-list-link {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent !important;
+  box-shadow: none;
+}
+#main-content .product-card__wish-list-link--added {
+  color: #e3364d !important;
+}
+
+/* Sorting uses the real form select; this menu supplies its presentation. */
+#main .ks-catalog-sort select.ks-sort-native { display: none !important; }
+#main .toolbar .ks-catalog-sort { overflow: visible; }
+#main .toolbar .ks-catalog-sort > .ks-sort-control { position: relative; display: inline-flex; min-width: 190px; }
+#main .ks-sort-trigger {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #f2f6fa;
+  box-shadow: none;
+  color: #263f53;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+#main .ks-sort-trigger:hover,
+#main .ks-sort-trigger[aria-expanded="true"] { background: #eaf1f8; }
+#main .ks-sort-trigger:focus-visible { outline: 2px solid #98bfe9; outline-offset: 2px; }
+#main .ks-sort-trigger svg { width: 14px; height: 14px; flex: none; transition: transform .16s ease; }
+#main .ks-sort-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+#main .ks-sort-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  min-width: 100%;
+  padding: 6px;
+  border: 0;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 10px 38px rgb(24 49 74 / 16%);
+}
+#main .ks-sort-menu[hidden] { display: none !important; }
+#main .ks-sort-option {
+  display: block;
+  padding: 11px 13px;
+  border-radius: 10px;
+  color: #314c61;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#main .ks-sort-option[aria-selected="true"] { color: #0d62cf; font-weight: 600; background: #f0f6ff; }
+#main .ks-sort-option:hover,
+#main .ks-sort-option.is-active { background: #eaf2ff; color: #0d62cf; }
+@media (max-width: 760px) {
+  #main .toolbar .ks-catalog-sort > .ks-sort-control { min-width: 165px; }
+  #main .ks-sort-trigger { padding-inline: 12px; }
+}

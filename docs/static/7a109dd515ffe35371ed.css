@@ -1,0 +1,117 @@
+/* Homepage hero: fixed-size track avoids shifts when the offer rotates. */
+main.mh.wrap .ks-home-hero-slider{display:grid;min-width:0;position:relative;align-self:center;gap:6px;}
+.ks-home-slider-track{display:grid;min-width:0;align-items:stretch;}
+.ks-home-slider-track>[data-ks-install-slide]{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s;}
+.ks-home-slider-track>[data-ks-install-slide].is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:1;}
+.ks-home-slider-track .mh-feature{height:100%;box-sizing:border-box;}
+@media(min-width:1440px){main.mh.wrap .ks-home-slider-track .mh-feature{padding-inline:0;}}
+.ks-hero-install-slide{display:flex;align-items:stretch;}
+main.mh.wrap .ks-hero-install-banner{width:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:11px;min-height:282px;padding:22px 28px;border:1px solid #d4e6fc;border-radius:16px;color:#19313f;text-decoration:none;background:radial-gradient(ellipse at 95% 5%,#d5e9ff,transparent 65%),linear-gradient(125deg,#f9fcff,#edf6ff);box-shadow:0 4px 16px #175aa00b;overflow:hidden;position:relative;}
+.ks-hero-install-top{display:flex;align-items:center;justify-content:space-between;min-height:16px;}
+.ks-hero-install-kicker{color:#0a59c6;font-size:11px;font-weight:700;letter-spacing:.075em;line-height:1.4;}
+.ks-hero-install-icon{position:absolute;right:24px;top:13px;width:88px;height:auto;pointer-events:none;}
+.ks-hero-install-heading{font-size:clamp(22px,2vw,30px);font-weight:700;line-height:1.13;max-width:calc(100% - 86px);}
+.ks-hero-install-standard{font-size:15px;line-height:1.4;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.ks-hero-install-standard strong{font-size:23px;white-space:nowrap;line-height:1;}
+.ks-hero-install-saving{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-radius:10px;padding:9px 13px;background:#fff;border:1px solid #cfe3fc;line-height:1.3;}
+.ks-hero-install-saving>span{font-size:13px;color:#334755;}
+.ks-hero-install-saving strong{font-size:clamp(28px,2.6vw,38px);font-weight:750;color:#0b65ec;white-space:nowrap;line-height:1.05;}
+.ks-hero-install-more{color:#0b5ed7;font-size:13px;font-weight:600;line-height:1.4;}
+main.mh.wrap .ks-hero-install-banner:hover{box-shadow:0 5px 18px #175aa026;}
+.ks-hero-slider-controls{display:none;justify-content:center;align-items:center;gap:4px;min-height:22px;}
+.ks-home-hero-slider.is-ready .ks-hero-slider-controls{display:flex;}
+.ks-hero-slider-controls button{border:0;background:transparent;padding:0;width:22px;height:22px;display:grid;place-items:center;cursor:pointer;color:#536570;border-radius:5px;}
+.ks-hero-slider-controls button[data-ks-install-dot] span{width:7px;height:7px;border-radius:50%;background:#d2dbe3;}
+.ks-hero-slider-controls button[data-ks-install-dot][aria-pressed=true] span{background:#0d6efd;}
+.ks-hero-slider-controls .ks-hero-slider-pause{font-size:13px;line-height:1;}
+.ks-hero-slider-controls button:focus-visible,.ks-hero-install-banner:focus-visible{outline:2px solid #0d6efd;outline-offset:2px;}
+@media(max-width:760px){main.mh.wrap .ks-hero-install-banner{padding:18px;min-height:255px;gap:9px;}.ks-hero-install-icon{width:68px;right:12px;top:12px;}.ks-hero-install-heading{max-width:calc(100% - 65px);}.ks-hero-install-saving{padding:8px 10px;}.ks-hero-install-kicker{font-size:10px;}}
+@media(prefers-reduced-motion:reduce){.ks-home-slider-track>[data-ks-install-slide]{transition:none;}}
+/* Shared product detail offer, attached to the original installation hyperlink. */
+#main-content .ks-pdp-summary a.ks-pdp-installation-link.ks-install-offer{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:10px 12px;line-height:1.35;min-height:0;white-space:normal;}
+#main-content .ks-install-offer .ks-install-title{font-weight:600;font-size:13px;margin-bottom:1px;}
+#main-content .ks-install-offer .ks-install-standard{color:#334755;font-size:13px;}
+#main-content .ks-install-offer .ks-install-standard strong{white-space:nowrap;font-weight:650;}
+#main-content .ks-install-offer .ks-install-deal{color:#334755;font-size:13px;}
+#main-content .ks-install-offer .ks-install-deal strong{display:inline-block;color:#0b65ec;font-size:16px;font-weight:700;white-space:nowrap;}
+#main-content .ks-pdp-summary a.ks-install-offer:hover{background:#fff;box-shadow:0 4px 14px rgb(31 62 85 / 10%);}
+
+/* Use CSS geometry, independent of whether the device font has a pause glyph. */
+.ks-hero-slider-controls .ks-hero-slider-pause span{font-size:0;line-height:0;display:block;width:10px;height:10px;box-sizing:border-box;border-left:3px solid currentColor;border-right:3px solid currentColor;}
+.ks-hero-slider-controls .ks-hero-slider-pause[aria-pressed=true] span{width:0;height:0;border:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor;margin-left:2px;}
+
+/* Compact installation offer: matching body text, no heading or price emphasis. */
+#main-content .ks-pdp-summary a.ks-install-offer{gap:3px;padding:9px 11px;min-height:0;font-weight:400;}
+#main-content .ks-pdp-summary a.ks-install-offer :is(.ks-install-standard,.ks-install-deal){font-size:13px;font-weight:400;line-height:1.45;color:#334755;display:block;}
+.ks-hero-slider-controls{gap:1px;}
+
+/* Photo-led installation promotion. The existing Ballu slide still determines track height. */
+main.mh.wrap .ks-hero-install-banner.ks-hero-install-banner--photo{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);align-items:stretch;justify-content:stretch;gap:0;padding:0;min-height:282px;border-radius:16px;background:linear-gradient(110deg,#f9fcff 0%,#eef6ff 100%);overflow:hidden;}
+.ks-hero-install-content{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;position:relative;padding:24px 20px 24px 24px;min-width:0;z-index:1;}
+.ks-hero-install-banner--photo .ks-hero-install-heading{font-size:clamp(22px,1.55vw,30px);line-height:1.12;letter-spacing:-.018em;max-width:100%;}
+.ks-hero-install-banner--photo .ks-hero-install-kicker{font-size:10px;letter-spacing:.045em;line-height:1.3;}
+.ks-hero-install-banner--photo .ks-hero-install-standard{font-size:15px;gap:6px;color:#223b4a;white-space:nowrap;flex-wrap:nowrap;}
+.ks-hero-install-banner--photo .ks-hero-install-standard strong{font-size:24px;font-weight:700;color:#182e3c;}
+.ks-hero-install-banner--photo .ks-hero-install-saving{align-self:stretch;gap:4px;padding:10px 10px;border-radius:10px;background:#fff;border-color:#d4e5fa;box-shadow:0 3px 12px rgb(15 75 148 / 5%);}
+.ks-hero-install-banner--photo .ks-hero-install-saving>span{font-size:13px;line-height:1.3;}
+.ks-hero-install-banner--photo .ks-hero-install-saving strong{font-size:clamp(25px,2vw,33px);font-weight:750;letter-spacing:-.02em;line-height:1.1;}
+.ks-hero-install-banner--photo .ks-hero-install-more{font-size:13px;white-space:nowrap;margin-top:1px;}
+.ks-hero-install-photo{min-width:0;position:relative;overflow:hidden;isolation:isolate;background:#dfe9f4;}
+.ks-hero-install-photo>img{display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:48% 44%;max-width:none;}
+.ks-hero-install-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(235,245,255,.15),transparent 13%);}
+@media(max-width:760px){main.mh.wrap .ks-hero-install-banner.ks-hero-install-banner--photo{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:260px;}.ks-hero-install-content{padding:16px 12px 16px 16px;gap:9px;}.ks-hero-install-banner--photo .ks-hero-install-heading{font-size:clamp(19px,3.4vw,24px)}.ks-hero-install-banner--photo .ks-hero-install-saving strong{font-size:clamp(22px,4.2vw,29px)}.ks-hero-install-banner--photo .ks-hero-install-saving>span{font-size:12px}.ks-hero-install-banner--photo .ks-hero-install-more{font-size:12px}.ks-hero-install-banner--photo .ks-hero-install-standard strong{font-size:21px}}
+@media(max-width:370px){.ks-hero-install-content{padding:13px 9px 13px 12px;gap:8px}.ks-hero-install-banner--photo .ks-hero-install-saving{padding:8px 7px}.ks-hero-install-banner--photo .ks-hero-install-saving strong{font-size:21px}.ks-hero-install-banner--photo .ks-hero-install-kicker{font-size:9px}.ks-hero-install-banner--photo .ks-hero-install-heading{font-size:18px}.ks-hero-install-banner--photo .ks-hero-install-more{font-size:11px}}
+
+/* Reference-led installation banner, focused on the 10,000 RUB offer. */
+main.mh.wrap .ks-hero-install-banner.ks-hero-install-banner--reference{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);border:0;border-radius:13px;min-height:282px;background:linear-gradient(120deg,#f2f7fb 0%,#eaf1f7 100%);box-shadow:0 2px 13px rgb(25 53 82 / 4%);gap:0;overflow:hidden;}
+.ks-hero-install-banner--reference .ks-hero-install-content{padding:23px 18px 23px 25px;gap:11px;justify-content:center;min-width:0;}
+.ks-hero-install-banner--reference .ks-hero-install-heading{font-size:clamp(25px,1.8vw,34px);line-height:1.075;letter-spacing:-.027em;max-width:none;color:#162936;font-weight:750;}
+.ks-hero-install-banner--reference .ks-hero-install-subtitle{font-size:13.5px;line-height:1.35;color:#45535d;}
+.ks-hero-install-banner--reference .ks-hero-install-saving{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;align-self:flex-start;padding:10px 14px 11px;border:0;border-radius:12px;background:linear-gradient(115deg,#0873f4,#0860cc);color:#fff;box-shadow:none;max-width:100%;box-sizing:border-box;}
+.ks-hero-install-banner--reference .ks-hero-install-saving strong{color:#fff;font-size:clamp(30px,2.35vw,42px);font-weight:750;line-height:1.02;letter-spacing:-.033em;white-space:nowrap;}
+.ks-hero-install-banner--reference .ks-hero-install-saving>span{font-size:14px;color:#fff;line-height:1.25;font-weight:400;}
+.ks-hero-install-banner--reference .ks-hero-install-standard{display:block;align-self:flex-start;max-width:100%;padding:5px 10px;border:1px solid #cad5de;border-radius:20px;background:rgb(255 255 255 / 20%);font-size:12px;font-weight:600;color:#233744;line-height:1.25;white-space:nowrap;box-sizing:border-box;}
+.ks-hero-install-banner--reference .ks-hero-install-more{font-size:14px;font-weight:700;color:#0865d4;margin-top:2px;}
+.ks-hero-install-banner--reference .ks-hero-install-photo{background:#e7edf4;overflow:visible;}
+.ks-hero-install-banner--reference .ks-hero-install-photo>img{object-position:56% top;height:100%;width:100%;object-fit:cover;}
+.ks-hero-install-banner--reference .ks-hero-install-photo::after{inset:0;z-index:1;background:linear-gradient(90deg,#edf3f970,transparent 18%);}
+.ks-hero-install-banner--reference .ks-hero-install-content::after{content:"";position:absolute;z-index:-1;top:-55%;bottom:-55%;right:-14px;width:32px;border-radius:0 80% 80% 0;background:linear-gradient(90deg,#edf3f8,#edf3f800);pointer-events:none;}
+@media(max-width:760px){main.mh.wrap .ks-hero-install-banner.ks-hero-install-banner--reference{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:268px;}.ks-hero-install-banner--reference .ks-hero-install-content{padding:17px 11px 17px 17px;gap:9px;}.ks-hero-install-banner--reference .ks-hero-install-heading{font-size:clamp(21px,4vw,27px)}.ks-hero-install-banner--reference .ks-hero-install-subtitle{font-size:12px}.ks-hero-install-banner--reference .ks-hero-install-saving{padding:10px 9px;border-radius:10px}.ks-hero-install-banner--reference .ks-hero-install-saving strong{font-size:clamp(22px,4.4vw,30px)}.ks-hero-install-banner--reference .ks-hero-install-saving>span{font-size:12px}.ks-hero-install-banner--reference .ks-hero-install-standard{font-size:11px;white-space:normal;padding:5px 8px}.ks-hero-install-banner--reference .ks-hero-install-more{font-size:13px}.ks-hero-install-banner--reference .ks-hero-install-photo>img{object-position:60% top;}}
+@media(max-width:370px){.ks-hero-install-banner--reference .ks-hero-install-content{padding:13px 9px 13px 12px;gap:8px}.ks-hero-install-banner--reference .ks-hero-install-heading{font-size:19px}.ks-hero-install-banner--reference .ks-hero-install-saving strong{font-size:21px}.ks-hero-install-banner--reference .ks-hero-install-saving>span{font-size:11px}.ks-hero-install-banner--reference .ks-hero-install-subtitle{font-size:11px}.ks-hero-install-banner--reference .ks-hero-install-standard{font-size:10px}}
+
+/* The reference uses a full-width blue offer and a softly blended image edge. */
+.ks-hero-install-banner--reference .ks-hero-install-saving{align-self:stretch;width:100%;}
+.ks-hero-install-banner--reference .ks-hero-install-photo{background:transparent;}
+.ks-hero-install-banner--reference .ks-hero-install-photo>img{mask-image:linear-gradient(90deg,transparent 0%,#000 17%,#000 100%);}
+.ks-hero-install-banner--reference .ks-hero-install-photo::after{background:none;}
+@media(min-width:761px){.ks-hero-install-banner--reference .ks-hero-install-heading{font-size:clamp(27px,2.1vw,36px);}.ks-hero-install-banner--reference .ks-hero-install-saving strong{font-size:clamp(32px,3vw,43px);}.ks-hero-install-banner--reference .ks-hero-install-content{gap:9px;}}
+
+/* KS 20261210 mobile home product slide: image above product metadata. */
+@media(max-width:760px){
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto;align-items:start;align-content:start;gap:8px!important;min-width:0;width:100%;padding-top:34px!important;padding-inline:0!important;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature > .mh-feature-image{display:flex!important;align-items:center;justify-content:center;width:100%!important;max-width:100%;height:clamp(132px,42vw,190px)!important;margin:0;min-width:0;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature > .mh-feature-image > img{display:block;width:100%!important;height:100%!important;max-width:100%;object-fit:contain!important;object-position:center!important;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature-info{width:100%;min-width:0;align-items:flex-start;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature-info > .ks-home-sale-badge{position:absolute;top:0;left:0;margin:0!important;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature-bottom{display:flex;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:6px 12px!important;min-width:0;width:100%;margin:0!important;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature-bottom > .mh-feature-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px;max-width:100%;min-width:0;font-size:clamp(22px,6vw,28px);white-space:normal;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature-bottom > .mh-textlink{margin-left:auto;white-space:nowrap;flex:0 0 auto;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature-info > .ks-home-hero-meta{min-width:0;max-width:100%;width:100%;flex-wrap:wrap!important;justify-content:space-between!important;gap:6px 8px;margin-top:7px;}
+ body main.mh.wrap .ks-hero-ballu-slide .ks-home-hero-meta > button.sku{margin-left:0!important;margin-inline-start:0!important;flex:0 0 auto;white-space:nowrap;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature-name{width:100%;max-width:100%;overflow-wrap:anywhere;font-size:clamp(14px,3.8vw,16px);margin-top:8px!important;}
+}
+
+/* KS 20261210 hero compact mobile indicators: 12px visual pitch, keep 24px touch targets. */
+@media(max-width:760px){
+ body main.mh.wrap .ks-home-hero-slider .ks-hero-slider-controls:has(>button[data-ks-install-dot]:nth-child(2):last-child){gap:1px!important;}
+ body main.mh.wrap .ks-home-hero-slider .ks-hero-slider-controls:has(>button[data-ks-install-dot]:nth-child(2):last-child)>button[data-ks-install-dot]{box-sizing:border-box;flex:0 0 24px;width:24px!important;min-width:24px!important;height:24px!important;min-height:24px!important;padding:0;margin:0;}
+ body main.mh.wrap .ks-home-hero-slider .ks-hero-slider-controls:has(>button[data-ks-install-dot]:nth-child(2):last-child)>button[data-ks-install-dot]:first-child>span{transform:translateX(6.5px);}
+ body main.mh.wrap .ks-home-hero-slider .ks-hero-slider-controls:has(>button[data-ks-install-dot]:nth-child(2):last-child)>button[data-ks-install-dot]:last-child>span{transform:translateX(-6.5px);}
+}
+
+/* KS 20261210 mobile hero SKU: individual line below rating. */
+@media(max-width:760px){
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature-info > .ks-home-hero-meta{flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:flex-start!important;gap:3px!important;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature-info > .ks-home-hero-meta > .ks-catalog-rating{align-self:flex-start!important;max-width:100%;}
+ body main.mh.wrap .ks-hero-ballu-slide .mh-feature-info > .ks-home-hero-meta > button.sku[data-ks-copy-sku]{align-self:flex-start!important;justify-content:flex-start!important;margin-left:0!important;margin-inline-start:0!important;margin-inline-end:0!important;}
+}

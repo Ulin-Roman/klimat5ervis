@@ -1,0 +1,237 @@
+/* Keep the existing widths and native AJAX hooks on a v8 product list. */
+main[data-ks8-catalog] .catalog > *,
+main[data-ks8-catalog] .listing .product,
+main[data-ks8-catalog] .cf-field,
+main[data-ks8-catalog] .shot {min-width:0}
+main[data-ks8-catalog] .shot img {object-fit:contain}
+main[data-ks8-catalog] .cf-links a[aria-current="page"]{border-color:#b9c3cf}
+main[data-ks8-catalog] .shot:focus-visible,
+main[data-ks8-catalog] .cf-links a:focus-visible{outline:3px solid #1266d8;outline-offset:3px}
+main[data-ks8-catalog] .cf-toolbar strong{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce) {
+  main[data-ks8-catalog] .shot img{transition:none!important}
+}
+
+/* Public storefront accessibility fixes, 2026-12-03. No tracking or form behavior changes. */
+#fastorder_form #fo_name,
+#fastorder_form #fo_phone,
+#form3 input[name="feedback_name"],
+#form3 input[name="feedback_phone"],
+#form3 input[name="feedback_email"],
+#form3 input[name="feedback_message"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 8px 12px !important;
+  font: inherit;
+}
+#fastorder_form input:focus-visible,
+#form3 input:not([type="hidden"]):focus-visible {
+  outline: 2px solid #1768d2;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .formblock.fancybox-content:has(#fastorder_form) {
+    box-sizing: border-box;
+    width: min(498px, calc(100vw - 32px)) !important;
+    max-width: calc(100vw - 32px) !important;
+    padding: 24px 20px;
+  }
+  .formblock.fancybox-content #fastorder_form .form_table {
+    max-width: 100%;
+    table-layout: fixed;
+  }
+  .formblock.fancybox-content #fastorder_form .personaltext {
+    overflow-wrap: anywhere;
+  }
+}
+/* Keep responsive card navigation usable in list and tile layouts. */
+#ks-catalog-products .ks-catalog-photo-dots {
+  box-sizing: border-box;
+  max-width: 100% !important;
+  height: 26px !important;
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  justify-content: flex-start;
+  scrollbar-width: none;
+}
+#ks-catalog-products .ks-catalog-photo-dots::-webkit-scrollbar {
+  display: none;
+}
+#ks-catalog-products .ks-catalog-photo-dots > button {
+  box-sizing: border-box;
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  min-width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+}
+#ks-catalog-products .ks-catalog-photo-dots > button + button {
+  margin-inline-start: 0 !important;
+}
+#ks-catalog-products .ks-catalog-photo-dots > button::before {
+  width: 6px;
+  height: 6px;
+  translate: none !important;
+  background: #727d88;
+}
+#ks-catalog-products .ks-catalog-photo-dots > button[aria-pressed="true"]::before {
+  background: #1f2937;
+  width: 8px;
+  height: 8px;
+}
+#ks-catalog-products .ks-catalog-photo-dots > button:disabled::before {
+  background: transparent;
+  border: 1px solid #b0b9c3;
+}
+#ks-catalog-products .ks-catalog-photo-dots > button:focus-visible {
+  outline: 2px solid #1768d2;
+  outline-offset: -2px;
+}
+#ks-cookie-notice .ks-cookie-details-toggle {
+  min-height: 24px;
+}
+
+/* Contrast problems identified on real catalog and product pages. */
+#catalog-filters a.reset,
+#main .toolbar > span:nth-child(2),
+#main .product dt,
+#main .ks-pdp-sku,
+#main .ks-pdp-area-label { color: #566572 !important; }
+#main p > a.callibri-phone { text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* PDP contrast and non-color link affordance, verified 2026-12-06. */
+body.ks-unified-native #main-content [data-ks-product-card] .ks-pdp-meta .ks-pdp-sku,
+body.ks-unified-native #main-content [data-ks-product-card] .ks-pdp-area-label {
+  color: #637280 !important;
+}
+body.ks-unified-native #main-content > .container:has([data-ks-product-card]) > .feedback > p > a.callibri-phone[href^="tel:"] {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .12em;
+}
+
+/* Larger hit areas without enlarging visual dots (2026-12-07). */
+.mh-hero .ks-hero-slider-controls > button {
+  box-sizing: border-box;
+  width: 24px !important;
+  min-width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+}
+#main .grid > article.product > .ks-catalog-photo-dots > button {
+  box-sizing: border-box;
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  min-width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+}
+
+/* KS 20261210 mobile compact dot spacing: same center pitch as desktop. */
+@media (max-width:768px),(hover:none),(pointer:coarse){
+ #ks-catalog-products .ks-catalog-photo-dots,
+ #main:has(> .layout > #catalog-filters) #ks-catalog-products .ks-catalog-photo-dots,
+ #main .grid > article.product > .ks-catalog-photo-dots,
+ #main.mh.wrap .mh-section > .grid > article.product > .ks-catalog-photo-dots,
+ body.ks-unified-native #main-content :is(.ks-recently-viewed,#tabs-ks-analogs) .ks-catalog-photo-dots{gap:0!important;justify-content:center!important;}
+ #ks-catalog-products .ks-catalog-photo-dots > button,
+ #main:has(> .layout > #catalog-filters) #ks-catalog-products .ks-catalog-photo-dots > button,
+ #main .grid > article.product > .ks-catalog-photo-dots > button,
+ #main.mh.wrap .mh-section > .grid > article.product > .ks-catalog-photo-dots > button,
+ body.ks-unified-native #main-content :is(.ks-recently-viewed,#tabs-ks-analogs) .ks-catalog-photo-dots > button{box-sizing:border-box;flex:0 0 10px!important;width:10px!important;min-width:10px!important;max-width:10px!important;margin:0!important;padding:0!important;}
+ #ks-catalog-products .ks-catalog-photo-dots > button::before,
+ #main:has(> .layout > #catalog-filters) #ks-catalog-products .ks-catalog-photo-dots > button::before,
+ #main .grid > article.product > .ks-catalog-photo-dots > button::before,
+ #main.mh.wrap .mh-section > .grid > article.product > .ks-catalog-photo-dots > button::before,
+ body.ks-unified-native #main-content :is(.ks-recently-viewed,#tabs-ks-analogs) .ks-catalog-photo-dots > button::before{translate:none!important;}
+}
+
+body p.breadcrumbs a[href]:focus-visible,
+body article.product .ks-catalog-photo-dots > button:focus-visible {
+  outline: 2px solid #1768d2;
+  outline-offset: -2px;
+}
+
+/* Shared editorial grid and long reads. Keep the outer storefront gutters. */
+body.ks-unified-native .page > .container > :is(.news_inner,.stock_inner) { padding-inline:0!important; min-width:0; }
+body.ks-unified-native .page .news_inner .news__list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,24px); padding:0; }
+body .page .news__list .news__item { min-width:0; width:auto; overflow:hidden; background:white; border:1px solid #e1e8ef; border-radius:16px; transition:box-shadow .16s ease,border-color .16s ease; }
+body .page .news__item:is(:hover,:focus-within) { border-color:#afcde9; box-shadow:0 6px 21px #1d436710; }
+body .page .news__item .news__img-box { display:block; width:100%; height:auto; padding:0; aspect-ratio:8/5; overflow:hidden; }
+body .page .news__item .news__img { display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
+body .news__img-box[href*="/klimat5ervis/blog/pokupatelyam/gid-"] .news__date { display:none!important; }
+body .page .news__item .news__content { padding:clamp(16px,1.8vw,22px); text-align:left; overflow-wrap:anywhere; }
+body.ks-unified-native #main-content .news__item .news__content h3 { margin:0 0 10px; height:auto; max-height:none; font-family:var(--ks-font)!important; font-size:var(--ks-type-h3)!important; font-weight:700!important; letter-spacing:normal; text-transform:none; line-height:1.4!important; text-wrap:pretty; display:block; }
+body .page .news__item a:is(:hover,:focus-visible) h3 {color:#0864bd;}
+body.ks-unified-native #main-content .news_inner :is(.group_list,.group_list a,.news__content),
+body.ks-unified-native #main-content .news__item .news__content :is(p,div,span,b,strong,font,em) { font-family:var(--ks-font)!important; font-size:var(--ks-type-body)!important; line-height:var(--ks-type-leading)!important; letter-spacing:normal!important; }
+body.ks-unified-native #main-content .news__item .news__content :is(p,div,span,b,strong,font,em) { font-weight:400!important; text-align:left!important; color:inherit!important; margin:0; }
+body.ks-unified-native #main-content .news_inner h1 { font-family:var(--ks-font)!important; font-size:var(--ks-type-h1)!important; font-weight:700!important; line-height:1.22!important; }
+body .page .news__item .news__content p:empty {display:none;}
+body .page .block-content:has(.news_page) > .content { width:auto!important; min-width:0; max-width:100%; flex:1 1 0; padding:0; }
+body.ks-unified-native #main-content .news_page { min-width:0; max-width:100%; margin:0; overflow-wrap:anywhere; }
+body .page .news_page :is(h1,h2,h3,h4,p,ol,ul,li,div,blockquote) {text-align:left!important; text-transform:none!important;}
+body.ks-unified-native #main-content .news_page :is(h1,h2,h3,h4) { font-family:var(--ks-font)!important; font-weight:700!important; color:inherit!important; text-wrap:pretty; letter-spacing:normal!important; margin:1.45em 0 .58em; }
+body.ks-unified-native #main-content .news_page h1 { font-size:var(--ks-type-h1)!important; line-height:1.22!important; margin:0 0 22px; }
+body.ks-unified-native #main-content .news_page h2 { font-size:var(--ks-type-h2)!important; line-height:1.3!important; }
+body.ks-unified-native #main-content .news_page :is(h3,h4) { font-size:var(--ks-type-h3)!important; line-height:1.4!important; }
+body .page .news_page :is(h1,h2,h3,h4) :is(span,strong,b,em,font) { font:inherit!important; color:inherit!important; letter-spacing:inherit!important; margin:0!important; }
+body .page .news_page > img.news_img { float:none!important; display:block; width:100%!important; max-width:100%!important; height:auto!important; margin:0 0 24px!important; border-radius:16px; }
+body.ks-unified-native #main-content .news_page,
+body.ks-unified-native #main-content .news_page :is(p,div,ul,ol,li,blockquote,table,th,td) { font-family:var(--ks-font)!important; font-size:var(--ks-type-body)!important; line-height:var(--ks-type-leading)!important; letter-spacing:normal!important; }
+body.ks-unified-native #main-content .news_page :is(span,strong,b,em,i,font,a:not(.ks-story-cta)) {font-family:inherit!important; font-size:inherit!important; line-height:inherit!important; letter-spacing:inherit!important;}
+
+body .page .news_page p {margin:0 0 1em;}
+
+body .page .news_page :is(ul,ol) { padding:0 0 0 1.4em; margin:0 0 1.1em; }
+body .page .news_page li { margin:0 0 .6em; padding-left:.18em; }
+body .page .news_page li::marker { color:#1369c0; font-weight:600; }
+body .page .news_page blockquote { margin:1.35em 0; padding:16px 21px; border-left:3px solid #1773d0; background:#f0f7ff; border-radius:0 12px 12px 0; font-style:normal; }
+body .page .news_page blockquote > :last-child {margin-bottom:0;}
+body .page .news_page a:not(.ks-story-cta) { color:#075fad; text-decoration:underline; text-underline-offset:.16em; }
+body.ks-unified-native #main-content.page .content .news_page a.ks-story-cta:any-link { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; text-decoration:none!important; padding:12px 24px; color:#fff!important; -webkit-text-fill-color:#fff!important; font-weight:700; font-size:var(--ks-type-button,16px); line-height:1.4; background:var(--ks-action,#0d6efd)!important; border:1px solid var(--ks-action,#0d6efd)!important; border-radius:10px; text-align:center; max-width:100%; }
+body.ks-unified-native #main-content.page .content .news_page a.ks-story-cta:any-link:is(:hover,:focus-visible,:active) { background:var(--ks-action-hover,#0b5ed7)!important; border-color:var(--ks-action-hover,#0b5ed7)!important; }
+body .page .news_page table {width:100%!important; border-collapse:collapse; text-align:left; margin:18px 0 24px; }
+body .page .news_page :is(th,td) { text-align:left; vertical-align:top; padding:12px; border:1px solid #dfe7ef; }
+body .page .news_page th {background:#f0f6fb; color:#193e60;}
+@media (max-width:1000px){
+  body.ks-unified-native .page .news_inner .news__list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  body .page .block-content:has(.news_page) { display:flex; flex-direction:column; }
+  body .page .block-content:has(.news_page) > .content { width:100%!important; flex:auto; order:-1; }
+  body .page .block-content:has(.news_page) > .sidebar { margin:28px 0 0; width:100%; }
+}
+@media (max-width:640px){
+  body.ks-unified-native .page .news_inner .news__list { grid-template-columns:minmax(0,1fr); margin:18px 0 24px; }
+
+  body .page .news_page > img.news_img {border-radius:12px; margin-bottom:18px!important;}
+  body .page .news_page :is(th,td){ padding:8px; }
+  body .page .news_page a.ks-story-cta { width:100%; box-sizing:border-box; }
+}
+/* Keep the existing voting controls and handlers, below the review including media. */
+body.ks-unified-native .ks-pdp-series-photo-note {display:none!important;}
+body.ks-unified-native .ks-own-review-list .ks-own-review-card:not([hidden]):has(.ks-own-review-helpful-row) { grid-template-columns:minmax(0,1fr)!important; grid-auto-flow:row!important; }
+body.ks-unified-native .ks-own-review-list .ks-own-review-card .ks-own-review-card-head:has(.ks-own-review-helpful-row),body.ks-unified-native .ks-own-review-list .ks-own-review-card .ks-own-review-rating-line:has(.ks-own-review-helpful-row) {display:contents!important;}
+body.ks-unified-native .ks-own-review-card .ks-own-review-rating-line > .ks-pdp-review-score {order:-2!important;grid-area:auto!important;justify-self:start!important;}
+body.ks-unified-native .ks-own-review-card .ks-own-review-card-head > .ks-own-review-meta-line {order:-1!important;grid-area:auto!important;}
+body.ks-unified-native .ks-own-review-list .ks-own-review-card .ks-own-review-rating-line > .ks-own-review-helpful-row { order:10!important; grid-area:auto!important; justify-self:start!important; align-self:flex-start!important; width:max-content!important; max-width:100%; margin:0!important; padding:0!important; display:inline-flex!important; flex-flow:row nowrap!important; align-items:center!important; gap:4px!important; }
+body.ks-unified-native .ks-own-review-helpful-row .ks-own-review-helpful-error:empty {display:none;}
+
+/* Limit the campaign treatment to this specific banner. */
+body .page .stock_inner .banners-stock__item:only-child:has(.ks-ny-copy){ width:100%!important; height:auto!important; flex:1 1 100%; margin:0; max-width:none; }
+body .page .stock_inner .banners-stock__link:has(.ks-ny-copy){display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;isolation:isolate;width:100%;height:auto!important;min-height:clamp(340px,37vw,510px);padding:4% 5%;box-sizing:border-box;overflow:hidden;border:0;border-radius:20px;background:#e8f4fd;text-decoration:none;}
+body .page .stock_inner .ks-ny-copy ~ .banners-stock__img {position:absolute;inset:0;z-index:-1;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 63%;transform:none!important;}
+body .page .stock_inner .ks-ny-copy {display:block;max-width:49%;color:#0a3052;}
+body .page .stock_inner .ks-ny-copy strong {display:block;color:inherit;font-weight:750;font-size:clamp(36px,4.55vw,64px);line-height:1.04;letter-spacing:-.04em;}
+body .page .stock_inner .ks-ny-copy span {display:block;font-size:clamp(17px,1.8vw,25px);line-height:1.32;margin:18px 0 24px;color:#123e60;font-weight:500;}
+body .page .stock_inner .ks-ny-copy ~ .banners-stock__button {position:relative!important;inset:auto!important;transform:none!important;margin:0!important;}
+@media (max-width:680px){
+  body .page .stock_inner .banners-stock__link:has(.ks-ny-copy) { justify-content:flex-start; padding:24px 20px 46%; min-height:0; border-radius:14px; background:#e4f2fd; }
+  body .page .stock_inner .ks-ny-copy {max-width:100%;}
+  body .page .stock_inner .ks-ny-copy strong {font-size:clamp(27px,7vw,38px);}
+  body .page .stock_inner .ks-ny-copy span {font-size:17px;margin:12px 0 16px;}
+  body .page .stock_inner .ks-ny-copy ~ .banners-stock__img {top:auto;height:auto!important;aspect-ratio:16/9;object-position:center bottom;mask-image:linear-gradient(transparent,#000 24%);}
+}

@@ -1,0 +1,83 @@
+
+#ks-newyear-2026{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:auto!important;isolation:isolate;overflow:hidden;display:block;width:100%;max-width:none;box-sizing:border-box;margin:0!important;padding:0!important;color:#fff;background-color:#e51b23;background-image:url("/klimat5ervis/static/a89676ec03d8ae154d70.svg"),linear-gradient(90deg,#c4111d 0%,#e51b23 22%,#e51b23 78%,#c4111d 100%);background-size:384px 52px,100% 100%;background-position:0 0,0 0;background-repeat:repeat, no-repeat;border:0;font:inherit;text-align:center}
+#ks-newyear-2026[hidden]{display:none!important}
+#ks-newyear-2026 .ks-newyear-inner{box-sizing:border-box;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-content:center;column-gap:8px;width:100%;max-width:1280px;min-height:52px;margin:0 auto;padding:0 56px}
+#ks-newyear-2026 .ks-newyear-greeting{position:relative;z-index:1;display:block;font-weight:700;font-size:20px;line-height:1.2;letter-spacing:.015em;color:#fff;text-shadow:0 1px 2px rgba(80,0,15,.27);white-space:nowrap}
+#ks-newyear-2026 .ks-newyear-art{display:block;width:177px;height:52px;max-width:100%;object-fit:contain;align-self:end;pointer-events:none;flex-shrink:1;transform:translateY(3px)}
+#ks-newyear-2026 .ks-newyear-art-left{justify-self:end}#ks-newyear-2026 .ks-newyear-art-right{justify-self:start}
+#ks-newyear-2026 .ks-newyear-close{position:absolute;z-index:2;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;min-height:52px;height:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:#fff;box-shadow:none;cursor:pointer}
+#ks-newyear-2026 .ks-newyear-close:hover{background:rgba(255,255,255,.14)}#ks-newyear-2026 .ks-newyear-close:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(max-width:720px){#ks-newyear-2026 .ks-newyear-inner{display:flex;min-height:48px;padding:0 44px;column-gap:2px}#ks-newyear-2026 .ks-newyear-art{width:91px;height:44px;min-width:0}#ks-newyear-2026 .ks-newyear-greeting{font-size:16px;white-space:normal;letter-spacing:0}#ks-newyear-2026 .ks-newyear-close{min-height:48px}}
+@media(max-width:460px){#ks-newyear-2026 .ks-newyear-inner{padding:7px 44px}#ks-newyear-2026 .ks-newyear-art{display:none}#ks-newyear-2026 .ks-newyear-greeting{font-size:15px}}
+
+
+@media (max-width:760px) {
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu.header-nav { overscroll-behavior:contain; }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu > :is(.ks-catalog-nav,.ks-shell-utility-links) { flex:none; }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-catalog-trigger .ks-catalog-chevron { transform:none !important; }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-catalog-nav[open] .ks-catalog-chevron { transform:rotate(180deg) !important; }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu #ks-catalog-panel {
+    position:static; inset:auto; width:100%; max-width:none; margin:5px 0 1px;
+    padding:4px; overflow:visible; border:1px solid #e9eef4; border-radius:10px;
+    box-shadow:none;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu #ks-catalog-panel :is(a.ks-catalog-item > .ks-catalog-label, a.ks-catalog-all) {
+    font-weight:400;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu > .ks-mobile-drawer-contact {
+    box-sizing:border-box; flex:none; margin-top:5px; padding:0 12px 2px;
+    display:grid; gap:0; justify-items:start;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-contact > a {
+    display:flex !important; align-items:center; min-height:44px; padding:0;
+    border:0; border-radius:4px; background:transparent; box-shadow:none;
+    color:#253747 !important; font:600 16px/1.3 Arial,Helvetica,sans-serif;
+    text-decoration:none !important;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-contact > .ks-mobile-drawer-email {
+    font-weight:400; overflow-wrap:anywhere; max-width:100%;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-messengers {
+    display:flex; align-items:center; flex-wrap:wrap; gap:0; margin-inline-start:-9px;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-messengers > a {
+    box-sizing:border-box; display:grid; place-items:center; width:44px; height:44px;
+    border:0; border-radius:8px; background:transparent; box-shadow:none;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-messengers img {
+    display:block; width:26px; height:26px; max-width:100%; object-fit:contain;
+  }
+  .ks-shell-header.ks-drawer-ready.ks-drawer-inline #ks-modern-menu .ks-mobile-drawer-contact a:focus-visible {
+    outline:2px solid #304c5d; outline-offset:2px;
+  }
+  main.info-page .info-sidebar .info-nav > a[href="/klimat5ervis/company/"] {
+    white-space:nowrap; padding-inline:4px;
+  }
+  .ks-shell-header.modern-shared-header .header-tools :is(.ks-shell-favorite-slot a, .ks-shell-cart-slot a, .header-menu-toggle) {
+    background:transparent !important; box-shadow:none !important;
+  }
+  .ks-shell-header.modern-shared-header .header-tools :is(.ks-shell-favorite-slot a, .ks-shell-cart-slot a, .header-menu-toggle):focus-visible {
+    outline:2px solid #304c5d; outline-offset:2px;
+  }
+}
+@media (max-width:360px) {
+  main.info-page .info-sidebar .info-nav > a[href="/klimat5ervis/company/"] {
+    font-size:clamp(13px, 4.15vw, 15px); padding-inline:2px;
+  }
+}
+@media (min-width:1101px) {
+  .ks-shell-header.modern-shared-header #ks-modern-menu #ks-catalog-panel :is(a.ks-catalog-item > .ks-catalog-label, a.ks-catalog-all) {
+    font-weight:400;
+  }
+}
+/* Fit the existing questions panel to the native content column on every route that has it. */
+body.ks-unified-native #main-content > .container > .feedback {
+  width:100% !important; max-width:none !important; margin-inline:0 !important;
+}
+/* The desktop Catalog button follows the standard blue action hover. */
+@media (min-width:1101px) and (hover:hover) and (pointer:fine) {
+  .ks-shell-header.modern-shared-header #ks-modern-menu .ks-catalog-nav > summary.ks-catalog-trigger:hover {
+    background-color:var(--ks-action-hover,#0b5ed7) !important;
+    border-color:var(--ks-action-hover,#0b5ed7) !important;
+  }
+}

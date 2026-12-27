@@ -1,0 +1,81 @@
+/* Product details: compact native facts, with a separate information column. */
+#main-content .ks-pdp-tabs.ks-details-ready { border:0; background:#fff; }
+#main-content .ks-details-ready > .product-tabs__head { display:flex; gap:28px; margin:0; padding:0; border:0; border-bottom:1px solid #dce4eb; border-radius:0; background:#fff; }
+#main-content .ks-details-ready > .product-tabs__head li { margin:0; padding:0; border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; }
+#main-content .ks-details-ready > .product-tabs__head li.ui-tabs-active { border-bottom-color:#0d6efd; }
+#main-content .ks-details-ready > .product-tabs__head li a { padding:18px 0 15px; font:600 15px/1.4 Arial,Helvetica,sans-serif; color:#526471; text-decoration:none; white-space:nowrap; }
+#main-content .ks-details-ready > .product-tabs__head li.ui-tabs-active a { color:#193f55; }
+#main-content .ks-details-ready #tabs-1 { padding:18px 0 0; border:0; background:#fff; }
+#main-content .ks-details-grid { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(250px,1fr); gap:64px; align-items:start; }
+#main-content .ks-details-grid.ks-details-grid--single { grid-template-columns:minmax(0,1fr); max-width:900px; }
+#main-content .ks-details-main { min-width:0; color:#253b49; font:400 15px/1.65 Arial,Helvetica,sans-serif; }
+#main-content .ks-details-main > p { max-width:none; margin:0 0 16px; }
+#main-content .ks-details-main h2,#main-content .ks-details-main h3 { margin:30px 0 16px; color:#193b50; font:700 21px/1.4 Arial,Helvetica,sans-serif; }
+#main-content .ks-details-main #tabs-2 { margin:30px 0 38px; scroll-margin-top:110px; }
+#main-content .ks-details-main #tabs-2 > h2 { margin:0 0 17px; }
+#main-content .ks-details-main .ks-pdp-spec-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:0 0 18px; padding:0; border:0; }
+#main-content .ks-details-main .ks-pdp-spec-toolbar label { display:flex; flex:0 1 360px; flex-direction:column; gap:5px; max-width:360px; color:#607582; font:400 12px/1.4 Arial,Helvetica,sans-serif; }
+#main-content .ks-details-main .ks-pdp-spec-toolbar input[type="search"] { width:100%; min-height:38px; margin:0; padding:8px 12px; border:1px solid #d9e2e8; border-radius:7px; background:#fff; color:#253b49; font:400 14px/1.4 Arial,Helvetica,sans-serif; box-sizing:border-box; }
+#main-content .ks-details-main .ks-pdp-spec-toolbar p { margin:17px 0 0; color:#70808c; font:400 12px/1.4 Arial,Helvetica,sans-serif; }
+#main-content .ks-details-main .ks-pdp-spec-group { margin:0; padding:0; border:0; background:transparent; }
+#main-content .ks-details-main .ks-pdp-spec-group dl { display:block; max-width:none!important; margin:0; }
+#main-content .ks-details-main .ks-pdp-spec-row { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:baseline; gap:16px; margin:0; padding:5px 0; border:0; background:transparent; }
+#main-content .ks-details-main .ks-pdp-spec-row[hidden] { display:none; }
+#main-content .ks-details-main .ks-pdp-spec-row dt { display:flex; align-items:baseline; gap:7px; min-width:0; margin:0; color:#5f6e79; font:400 14px/1.5 Arial,Helvetica,sans-serif; }
+#main-content .ks-details-main .ks-pdp-spec-row dt::after { content:""; flex:1 1 14px; min-width:14px; border-bottom:1px dotted #cdd7df; }
+#main-content .ks-details-main .ks-pdp-spec-row dd { min-width:0; margin:0; color:#203b4c; overflow-wrap:anywhere; font:400 14px/1.5 Arial,Helvetica,sans-serif; }
+#main-content .ks-details-main ul,#main-content .ks-details-aside ul { margin:0 0 24px; padding-left:20px; }
+#main-content .ks-details-main li,#main-content .ks-details-aside li { padding-left:4px; margin-bottom:9px; }
+#main-content .ks-details-main li::marker,#main-content .ks-details-aside li::marker { color:#0d6efd; }
+#main-content .ks-details-aside { min-width:0; padding-top:2px; color:#344d5e; font:400 14px/1.6 Arial,Helvetica,sans-serif; }
+#main-content .ks-details-aside > section { margin:0 0 30px; }
+#main-content .ks-details-aside h2,#main-content .ks-details-aside h3 { margin:0 0 13px; color:#193b50; font:700 18px/1.4 Arial,Helvetica,sans-serif; }
+#main-content .ks-details-brand { padding:22px; border:1px solid #dce7ef; border-top:3px solid #3688cf; border-radius:12px; background:#f6faff; }
+#main-content .ks-details-brand h3 { font-size:21px; }
+#main-content .ks-details-aside dl { margin:0; }
+#main-content .ks-details-aside dl > div { display:block; margin:0 0 13px; }
+#main-content .ks-details-aside dl > div:last-child { margin-bottom:0; }
+#main-content .ks-details-aside dt { margin:0 0 2px; color:#70818d; font-size:12px; font-weight:400; }
+#main-content .ks-details-aside dd { margin:0; color:#203b4c; font-weight:500; }
+#main-content .ks-details-documents a { display:block; margin-bottom:12px; color:#146ba9; text-decoration:none; overflow-wrap:anywhere; }
+#main-content .ks-details-documents a::before { content:"↓"; display:inline-block; margin-right:8px; color:#0d6efd; }
+#main-content .ks-details-documents a:hover { text-decoration:underline; }
+#main-content .ks-details-warranty { padding:16px 18px; border:1px solid #dce7ef; border-radius:9px; color:#24465b; background:#f8fbfd; }
+#main-content .ks-details-aside .ks-details-country-value { display:flex; align-items:center; gap:9px; }
+#main-content .ks-details-country-value > span { min-width:0; overflow-wrap:anywhere; }
+#main-content .ks-details-country-flag { display:block; flex:0 0 24px; width:24px; height:18px; max-width:none; margin:0; border-radius:2px; object-fit:contain; box-shadow:0 0 0 1px rgba(32,59,76,.12); }
+#main-content .ks-details-warranty { position:relative; min-height:58px; padding-left:52px; box-sizing:border-box; }
+#main-content .ks-details-warranty p { margin:0; }
+#main-content .ks-details-warranty p + p { margin-top:8px; }
+#main-content .ks-details-warranty::before { content:""; position:absolute; top:50%; left:19px; width:18px; height:20px; margin:0; background:#1266d8; clip-path:polygon(50% 0,94% 14%,94% 47%,89% 65%,76% 81%,50% 99%,24% 81%,11% 65%,6% 47%,6% 14%); transform:translateY(-50%); }
+#main-content .ks-details-warranty::after { content:""; position:absolute; top:calc(50% - 6px); left:26px; box-sizing:border-box; width:5px; height:9px; border-right:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(43deg); }
+@media(min-width:1100px) { #main-content .ks-details-ready > .product-tabs__head { position:sticky; top:79px; z-index:15; } }
+@media(max-width:1000px) { #main-content .ks-details-grid { grid-template-columns:minmax(0,1.85fr) minmax(230px,1fr); gap:32px; } }
+@media(max-width:760px) {
+ #main-content .ks-details-grid { grid-template-columns:minmax(0,1fr); gap:26px; }
+ #main-content .ks-details-ready > .product-tabs__head { gap:22px; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+ #main-content .ks-details-ready > .product-tabs__head li a { padding:15px 0 13px; font-size:13px; }
+ #main-content .ks-details-ready #tabs-1 { padding-top:14px; }
+ #main-content .ks-details-main { font-size:14px; }
+ #main-content .ks-details-main h2,#main-content .ks-details-main h3 { font-size:19px; }
+ #main-content .ks-details-main .ks-pdp-spec-row { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:12px; padding:7px 0; }
+ #main-content .ks-details-main .ks-pdp-spec-row dt,#main-content .ks-details-main .ks-pdp-spec-row dd { font-size:13px; font-weight:400; }
+ #main-content .ks-details-main .ks-pdp-spec-toolbar label { flex-basis:100%; max-width:none; }
+ #main-content .ks-details-main .ks-pdp-spec-toolbar p { margin:0; }
+ #main-content .ks-details-aside { padding-top:0; }
+}
+@media print { #main-content .ks-details-ready > .product-tabs__head { position:static; } #main-content .ks-details-main .ks-pdp-spec-toolbar { display:none; } }
+
+/* Compact product description; outrank the shared article typography. */
+.ks-unified-native #main-content .ks-pdp-tabs #tabs-1 .ks-details-main > p,
+.ks-unified-native #main-content .ks-pdp-tabs #tabs-1 .ks-details-main > div:not(#tabs-2) p,
+.ks-unified-native #main-content .ks-pdp-tabs #tabs-1 .ks-details-main > .ks-details-benefits li {
+ font-size:14px; line-height:1.5; max-width:none;
+}
+.ks-unified-native #main-content .ks-pdp-tabs #tabs-1 .ks-details-main > p,
+.ks-unified-native #main-content .ks-pdp-tabs #tabs-1 .ks-details-main > div:not(#tabs-2) p {
+ margin:0 0 12px;
+}
+
+/* Compact first description heading only. */
+body.ks-unified-native #main-content .ks-pdp-tabs #tabs-1[data-ks-details-layout] .ks-details-main > :is(h2,h3):first-child { margin-top:0; }

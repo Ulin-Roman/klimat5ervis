@@ -1,0 +1,141 @@
+#main-content #tabs-ks-analogs > .ks-pdp-analog-rail {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: max(158px, calc((100% - 50px) / 6));
+    gap: 10px;
+    box-sizing: border-box;
+    padding: 5px 5px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 5px;
+    scrollbar-width: thin;
+}
+
+#tabs-ks-analogs .ks-pdp-analog-item {
+    scroll-snap-align: start;
+}
+
+#main-content #tabs-ks-analogs .ks-pdp-analog-card {
+    position: relative;
+    padding: 9px;
+    border-color: transparent;
+}
+
+#main-content #tabs-ks-analogs .ks-pdp-analog-card:focus-within {
+    border-color: #8ab6ed;
+    box-shadow: 0 2px 7px rgba(28, 66, 105, .14);
+}
+
+#main-content #tabs-ks-analogs .ks-pdp-analog-card > .ks-pdp-analog-photo {
+    width: 100%;
+    margin: 0 0 5px;
+}
+
+#main-content #tabs-ks-analogs .ks-pdp-analog-card > .ks-pdp-analog-name {
+    order: 1;
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+#tabs-ks-analogs .ks-pdp-analog-name::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    content: "";
+}
+
+#tabs-ks-analogs .ks-pdp-analog-purchase {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    gap: 5px;
+}
+
+#tabs-ks-analogs .ks-pdp-analog-purchase > .ks-pdp-analog-price {
+    margin: 0;
+    color: #213448;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+#tabs-ks-analogs .ks-pdp-analog-cart {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: 0 0 44px;
+    place-items: center;
+    height: 44px;
+    box-sizing: border-box;
+    border: 1px solid #0b5ed7;
+    border-radius: 9px;
+    background: #fff;
+    color: #0b5ed7;
+}
+
+#tabs-ks-analogs .ks-pdp-analog-cart:is(:hover, :focus-visible) {
+    background: #0b5ed7;
+    color: #fff;
+}
+
+#tabs-ks-analogs .ks-pdp-analog-cart svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #main-content #tabs-ks-analogs .ks-pdp-analog-card:hover {
+        border-color: #8ab6ed;
+        box-shadow: 0 2px 7px rgba(28, 66, 105, .14);
+    }
+
+    #tabs-ks-analogs .ks-pdp-analog-card .ks-pdp-analog-cart {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    #tabs-ks-analogs .ks-pdp-analog-card:is(:hover, :focus-within) .ks-pdp-analog-cart {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+/* Both product rails follow the native page container's horizontal grid. */
+body.ks-unified-native #main-content #tabs-ks-analogs.product-tabs__content {padding-inline:0!important;}
+body.ks-unified-native #main-content #tabs-ks-analogs > .ks-pdp-analog-rail {
+  --ks-rail-gap:14px;--ks-rail-cols:6;
+  box-sizing:border-box;width:100%!important;max-width:none!important;margin:0!important;
+  padding:5px 0 10px!important;gap:var(--ks-rail-gap)!important;
+  grid-auto-columns:minmax(0,calc((100% - (var(--ks-rail-cols) - 1)*var(--ks-rail-gap))/var(--ks-rail-cols)))!important;
+  scroll-padding-inline:0!important;
+}
+body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-card{padding-inline:0!important;}
+@media(max-width:1199px){body.ks-unified-native #main-content #tabs-ks-analogs > .ks-pdp-analog-rail{--ks-rail-cols:4;}}
+@media(max-width:992px){body.ks-unified-native #main-content #tabs-ks-analogs > .ks-pdp-analog-rail{--ks-rail-cols:3;}}
+@media(max-width:768px){
+  body.ks-unified-native #main-content #tabs-ks-analogs > .ks-pdp-analog-rail{--ks-rail-gap:8px;--ks-rail-cols:2;}
+  body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-card{padding-inline:8px!important;}
+}
+@media(max-width:359px){body.ks-unified-native #main-content #tabs-ks-analogs > .ks-pdp-analog-rail{--ks-rail-cols:1;}}
+
+/* KS 20261210 mobile two-column analog grid */
+@media(max-width:768px){
+ body.ks-unified-native #main-content #tabs-ks-analogs > .ks-pdp-analog-list.ks-pdp-analog-rail{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow-x:visible!important;scroll-snap-type:none!important;gap:8px!important;}
+ body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-item,body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-card{min-width:0!important;max-width:100%!important;}
+ body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-top{min-width:0!important;max-width:100%!important;gap:4px!important;}
+ body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-name{min-width:0!important;overflow-wrap:anywhere;white-space:normal!important;}
+ body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-purchase,body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-price{min-width:0!important;max-width:100%!important;flex-wrap:wrap!important;}
+ body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-price-current,body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-price-old{max-width:100%;white-space:normal!important;overflow-wrap:anywhere;}
+}
+@media(max-width:359px){
+ body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-card{padding-inline:6px!important;}
+ body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-sale{font-size:10px!important;padding-inline:4px!important;}
+ body.ks-unified-native #main-content #tabs-ks-analogs .ks-pdp-analog-top .ks-catalog-favorite{flex:0 0 24px!important;width:24px!important;height:24px!important;}
+}

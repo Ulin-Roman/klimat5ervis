@@ -1,0 +1,51 @@
+/* HostCMS product view. The native template owns the desktop and mobile
+   columns. Keep selectors local, including after Slick builds its tracks. */
+[data-ks8-product="8"] :is([data-ks8-view="p-gallery"],[data-ks8-view="p-summary"],
+    [data-ks8-view="p-info"],[data-ks8-view="p-price"],[data-ks8-view="p-box"],
+    [data-ks8-view="p-purchase"],[data-ks8-view="p-actions"]){min-width:0}
+[data-ks8-product="8"] :is(h1,.product-card__title,.ks-pdp-summary__facts dd){
+    max-width:100%;overflow-wrap:anywhere
+}
+[data-ks8-product="8"] [data-ks8-view="thumbs"]{overscroll-behavior:contain}
+[data-ks8-product="8"] [data-ks8-view="display"]{min-width:0;touch-action:pan-y pinch-zoom}
+[data-ks8-product="8"] :is(.gallery-side__item,.gallery__item) img{
+    max-width:100%;object-fit:contain;object-position:center
+}
+/* Before initialization show a single track, with native horizontal scrolling
+   if JavaScript never starts. Stop applying this as soon as Slick takes over. */
+[data-ks8-product="8"] [data-ks8-view="display"]:not(.slick-slider):not(.slick-initialized){
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;
+    touch-action:auto
+}
+[data-ks8-product="8"] [data-ks8-view="display"]:not(.slick-slider):not(.slick-initialized)>.gallery__item{
+    flex:0 0 100%;min-width:0;scroll-snap-align:start
+}
+[data-ks8-product="8"] [data-ks8-view="display"]:not(.slick-slider):not(.slick-initialized)>.gallery__item>img{
+    display:block;margin:auto;max-height:clamp(330px,32vw,460px)
+}
+@media(max-width:640px){
+    [data-ks8-product="8"] [data-ks8-view="display"]:not(.slick-slider):not(.slick-initialized)>.gallery__item>img{
+        max-height:clamp(190px,64vw,300px)
+    }
+}
+/* Preserve the native pressed/added state and paint the v8 outline in the
+   idle state. No new icon elements inside comparison or quantity buttons. */
+[data-ks8-product="8"] [data-ks8-view="p-actions"]>.product-card__wish-list-link:not(.product-card__wish-list-link--added):not([aria-pressed=true]){
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.25' stroke-linejoin='round'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z'/%3E%3C/svg%3E");
+    background-position:center;background-repeat:no-repeat;background-size:22px 22px
+}
+[data-ks8-product="8"] :is(.ks-compare-pdp,.product-card__wish-list-link,.ks-pdp-sku-copy) svg{
+    flex-shrink:0;pointer-events:none
+}
+[data-ks8-product="8"] :is(a,button,input,[tabindex]):focus-visible{
+    outline:2px solid #0d6efd!important;outline-offset:2px
+}
+[data-ks8-product="8"] :is(.gallery-side__item,.gallery__item):focus-visible{
+    outline-offset:-3px
+}
+@media(forced-colors:active){
+    [data-ks8-product="8"] .product-card__wish-list-link::before{
+        content:"♡";font-size:22px;color:ButtonText
+    }
+    [data-ks8-product="8"] .product-card__wish-list-link--added::before{content:"♥"}
+}

@@ -1,0 +1,1 @@
+(function(d){var h=d.documentElement;function done(){h.classList.remove('ks-home-wait')}h.classList.add('ks-home-wait');d.addEventListener('DOMContentLoaded',function(){setTimeout(done,0)},{once:true});setTimeout(done,4500)})(document)
