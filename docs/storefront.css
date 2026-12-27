@@ -1,3 +1,61 @@
+/* Keep the search, contact links and shopping controls on one sticky row. */
+@media (min-width:1101px) {
+  header.ks-shell-header.ks-shell-header--two-row[data-compact] {
+    top:calc(0px - var(--ks-row-shift,36px))!important;
+    box-shadow:0 3px 12px rgb(22 46 70 / 8%)!important;
+    --ks-contact-space:clamp(162px,13.2vw,180px);
+  }
+  header.ks-shell-header[data-compact] :is(.ks-shell-city-trigger--desktop,.ks-shell-utility-links) {
+    visibility:hidden;
+    pointer-events:none;
+  }
+  header.ks-shell-header[data-compact] .ks-shell-desktop-search {
+    margin-inline-end:var(--ks-contact-space)!important;
+    width:auto!important;
+  }
+  header.ks-shell-header[data-compact] .header-tools .ks-shell-utility-contact {
+    grid-area:2/3!important;
+    justify-self:end;
+    align-self:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    width:calc(var(--ks-contact-space) - 16px);
+    font-variant-numeric:tabular-nums;
+  }
+  html body header.ks-shell-header[data-compact] .header-tools .ks-shell-utility-contact a.header-phone {
+    font-size:clamp(14px,1.14vw,15.5px)!important;
+    font-weight:700!important;
+    line-height:1.28!important;
+    min-height:21px!important;
+    gap:5px!important;
+    padding:0!important;
+  }
+  html body header.ks-shell-header[data-compact] .ks-shell-utility-contact a.header-phone svg {
+    width:15px;height:15px;
+  }
+  html body header.ks-shell-header[data-compact] .ks-shell-utility-contact a.ks-shell-utility-email {
+    color:#3e566a;
+    font-size:clamp(12.5px,1vw,13.5px)!important;
+    line-height:1.35;
+    padding:0;
+  }
+  html body header.ks-shell-header[data-compact] .ks-shell-utility-contact a.ks-shell-utility-email:is(:hover,:focus-visible) {
+    color:#0d6efd;text-decoration:underline;
+  }
+  html:has(header.ks-shell-header[data-compact]) #main>.layout>#catalog-filters.filters {
+    top:84px;
+  }
+}
+@media (min-width:1101px) and (prefers-reduced-motion:no-preference) {
+  header.ks-shell-header.ks-shell-header--two-row {transition:top .2s ease-out,box-shadow .2s ease-out}
+  header.ks-shell-header.ks-shell-header--two-row .ks-shell-desktop-search {transition:margin-inline-end .2s ease-out}
+  header.ks-shell-header[data-compact] .ks-shell-utility-contact {animation:ks-contact-in .2s ease-out both}
+  @keyframes ks-contact-in {0%,45% {opacity:0;translate:0 -4px}100% {opacity:1;translate:0 0}}
+}
+
 /* Only elements rendered by the local preview. */
 #ks-preview-modal {
   position:fixed;inset:0;box-sizing:border-box;margin:auto;padding:30px 32px;width:max-content;max-width:min(620px,calc(100% - 32px));height:max-content;

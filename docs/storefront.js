@@ -3,6 +3,55 @@
   'use strict';
   const base = '/klimat5ervis/', shop = base + 'category/', bag = shop+'cart/', fav = shop+'favorite/';
   const info = 'Эта витрина работает в режиме просмотра. Отправка данных отключена.';
+  function compactHeader() {
+    const header = document.querySelector('header.ks-shell-header--two-row');
+    const search = header?.querySelector('.ks-shell-desktop-search');
+    if (!search || !header.querySelector('.ks-shell-utility-contact')) return;
+    const desktop = matchMedia('(min-width: 1101px)');
+    const upperRow = '.ks-shell-utility-links, .ks-shell-city-trigger--desktop';
+    let compact = false, frame;
+    function measure() {
+      if (!desktop.matches) return;
+      const offset = search.getBoundingClientRect().top - header.getBoundingClientRect().top;
+      header.style.setProperty('--ks-row-shift', Math.max(0, Math.round(offset - 10)) + 'px');
+    }
+    function update() {
+      frame = 0;
+      // The sticky element retains its space in the document, even on short pages.
+      const active = desktop.matches && window.scrollY > (compact ? 28 : 84) &&
+        !header.querySelector(':is(' + upperRow + '):focus-within');
+      if (active === compact) return;
+      compact = active;
+      header.toggleAttribute('data-compact', compact);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    function resize() { measure(); schedule(); }
+    if (typeof ResizeObserver === 'function') new ResizeObserver(resize).observe(header);
+    desktop.addEventListener('change', resize);
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', resize, {passive:true});
+    window.addEventListener('pageshow', resize);
+    header.addEventListener('focusout', schedule);
+    measure();
+    update();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    compactHeader();
+    // Refresh cached transparent icons without rewriting every page in the snapshot.
+    for (const [file, type, sizes] of [
+      ['5292bdf6aa9b0218cd71.ico', 'image/x-icon', '16x16 24x24 32x32 48x48 64x64'],
+      ['228597f4c03f4551b801.png', 'image/png', '64x64']
+    ]) {
+      const icon = document.querySelector('link[rel~="icon"][type="'+type+'"]') || document.createElement('link');
+      icon.rel = 'icon';
+      icon.type = type;
+      icon.sizes = sizes;
+      icon.href = base+'static/'+file+'?v=white-1';
+      if (!icon.isConnected) document.head.append(icon);
+    }
+  }, {once:true});
   const find = (selector, root=document) => root.querySelector(selector);
   const all = (selector, root=document) => [...root.querySelectorAll(selector)];
   const node = (name, value, cls) => {
