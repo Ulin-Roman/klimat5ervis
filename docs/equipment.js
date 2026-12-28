@@ -19,7 +19,7 @@
   const money=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';
   let intro=pick('.ks-equipment-intro').innerHTML;
   // Use only extra fields actually published for this particular model.
-  if(pick('.ks-equipment-intro').textContent.length<165){
+  if(pick('.ks-equipment-intro').textContent.length<165 && !/Расход воздуха|Уровень шума|Потребление при охлаждении/.test(intro)){
     const notes=[];
     if(data['Режим осушения']==='Да'&&data['Режим вентиляции']==='Да') notes.push('Помимо охлаждения доступны осушение и вентиляция.');
     else if(data['Режим вентиляции']==='Да') notes.push('В режиме вентиляции воздух циркулирует без охлаждения.');

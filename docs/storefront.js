@@ -109,9 +109,9 @@
   const catalog=()=>inventory||=(get('data/catalog.json').then(db=>{
     const products={};
     for (const [k,r] of Object.entries(db.products)) {
-      const [title,url,sku,price,thumb,brandId,inverter,capacity,wifi,features]=r;
+      const [title,url,sku,price,thumb,brandId,inverter,capacity,wifi,features,kind]=r;
       const brand=db.brands[brandId]||'';
-      products[k]={id:+k,title,url,sku,price,thumb,brandId,inverter,capacity,wifi,brand,features,words:slug(title+' '+brand+' '+sku)};
+      products[k]={id:+k,title,url,sku,price,thumb,brandId,inverter,capacity,wifi,brand,features,kind,words:slug(title+' '+brand+' '+sku)};
     }
     return {products,order:db.order,brands:db.brands};
   }).catch(e=>{inventory=null;throw e;}));
@@ -128,7 +128,7 @@
     const area=/площадь/i, power=/мощность охлаждения|холодопроизводительность|мощность обогрева|тепловая мощность|расход воздуха|производительность/i;
     const a=value(source,area), b=value(source,power);
     const gap=(x,y)=>!x?0:!y?1:Math.abs(x-y)/Math.max(x,y);
-    return order[path].map(k=>products[k]).filter(p=>p && p.id!==source.id)
+    return order[path].map(k=>products[k]).filter(p=>p && p.id!==source.id && (!source.kind || p.kind===source.kind))
       .map(p=>({p,score:4*gap(a,value(p,area))+3*gap(b,value(p,power))+
         gap(source.price,p.price)+(source.inverter?.[0]&&p.inverter?.[0]!==source.inverter[0]?0.23:0)+
         (source.brandId===p.brandId?0:0.04)}))
