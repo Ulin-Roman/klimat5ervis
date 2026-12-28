@@ -128,11 +128,20 @@
     const area=/площадь/i, power=/мощность охлаждения|холодопроизводительность|мощность обогрева|тепловая мощность|расход воздуха|производительность/i;
     const a=value(source,area), b=value(source,power);
     const gap=(x,y)=>!x?0:!y?1:Math.abs(x-y)/Math.max(x,y);
-    return order[path].map(k=>products[k]).filter(p=>p && p.id!==source.id && (!source.kind || p.kind===source.kind))
+    const matches=order[path].map(k=>products[k]).filter(p=>p && p.id!==source.id && (!source.kind || p.kind===source.kind))
       .map(p=>({p,score:4*gap(a,value(p,area))+3*gap(b,value(p,power))+
         gap(source.price,p.price)+(source.inverter?.[0]&&p.inverter?.[0]!==source.inverter[0]?0.23:0)+
         (source.brandId===p.brandId?0:0.04)}))
       .sort((a,b)=>a.score-b.score).slice(0,6).map(({p})=>p);
+    // Reuse the same rating and SKU as the listing, including real scores on the original items.
+    return Promise.all(matches.map(async p=>{
+      let meta='';
+      try {
+        const [tile]=await cards([p.id]);
+        meta=tile?.querySelector('.ks-catalog-meta')?.outerHTML||'';
+      } catch { /* A missing listing must not hide the rest of the alternatives. */ }
+      return {...p,catalogMeta:meta};
+    }));
   };
   window.klimatGallerySources = images => {
     if (!Array.isArray(images)) return [];
@@ -178,11 +187,21 @@
     photo.loading='lazy';photo.decoding='async';photo.src=p.thumb;photo.alt=p.title;
     image.append(photo);
     const title=node('h2');title.append(link(p.title,p.url));
-    const meta=node('div',null,'ks-catalog-meta ks-model-meta');
+    const meta=node('div',null,'ks-catalog-meta');
+    meta.dataset.ksCatalogReview='';
+    const rating=node('span',null,'ks-catalog-rating ks-catalog-rating--empty');
+    rating.title='Нет оценок товара';
+    rating.setAttribute('role','img');rating.setAttribute('aria-label',rating.title);
+    const stars=node('span',null,'ks-catalog-rating__stars');stars.setAttribute('aria-hidden','true');
+    for(let i=0;i<5;i++){
+      const star=node('span',null,'ks-catalog-rating__star');
+      star.style.setProperty('--ks-star-fill','0%');stars.append(star);
+    }
+    rating.append(stars);meta.append(rating);
     const sku=node('button',p.sku,'sku');
     sku.type='button';sku.dataset.ksCopySku=p.sku;
     sku.title='Скопировать артикул '+p.sku;sku.setAttribute('aria-label',sku.title);
-    sku.append(node('span',null,'ks-sku-copy-icon'));
+    const copyMark=node('span',null,'ks-sku-copy-icon');copyMark.setAttribute('aria-hidden','true');sku.append(copyMark);
     meta.append(sku);
     const details=node('dl',null,'card-facts');
     details.dataset.ksSpecs='native-detailed';details.dataset.ksSummary='compact-v1';

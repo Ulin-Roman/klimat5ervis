@@ -81,16 +81,17 @@
     if(page.dataset.type && !data['Тип']) fields.unshift(['Тип',page.dataset.type]);
     const facts=fields.slice(0,7).map(([k,v])=>'<div><dt>'+text(k)+'</dt><dd>'+text(v)+'</dd></div>').join('');
     return '<section class="ks-pdp-summary ks-pdp-summary--compact" aria-label="Основные характеристики" data-ks8-view="p-summary">'+
-      part.original.replace('{stock}',()=> 'Бренд «'+brand+'»')+
-      (data['Гарантия']?'<p class="ks-pdp-warranty">Гарантия '+text(data['Гарантия'])+'</p>':'')+areas()+
+      part.original.replace('{brand}',()=>brand).replace('{stock}',()=> 'Оригинальная продукция «'+brand+'»')+
+      (data['Гарантия']?'<p class="ks-pdp-warranty">Гарантийный срок '+text(data['Гарантия'])+'</p>':'')+areas()+
       '<h2 class="ks-pdp-summary__heading">Основные характеристики</h2><dl class="ks-pdp-summary__facts">'+facts+
       '</dl>'+part.toc+(amount&&campaign?part.offer:'')+'</section>';
   }
   function details(){
+    const meta=part.meta?.replaceAll('{sku}',sku) ||
+      '<div class="ks-pdp-meta"><p class="ks-pdp-sku"><button type="button" class="sku ks-pdp-sku-copy" data-ks-copy-sku="'+sku+'"><strong>Артикул:</strong> '+sku+'<span class="ks-sku-copy-icon" aria-hidden="true"></span></button></p>'+
+      '<a class="ks-pdp-reviews-link" href="#tabs-ks-reviews" data-ks-open-tab="tabs-ks-reviews" aria-label="0 отзывов. Открыть отзывы о товаре">☆☆☆☆☆ (0)</a></div>';
     return '<div class="product-card__details" data-ks8-view="p-info"><div class="product-card__name product-card__name--desktop"><h1>'+title+
-      '</h1></div><div class="ks-pdp-meta"><p class="ks-pdp-sku"><button type="button" class="sku ks-pdp-sku-copy" data-ks-copy-sku="'+sku+
-      '" aria-label="Скопировать артикул '+sku+'" title="Скопировать артикул '+sku+'"><strong>Артикул:</strong> '+sku+
-      '<span class="ks-sku-copy-icon" aria-hidden="true"></span></button></p><span class="ks-pdp-availability">В наличии</span></div></div>';
+      '</h1></div>'+meta+'</div>';
   }
   function specifications(){
     const groups=['Технические параметры','Комфорт и управление','Установка и подключение','Общие сведения'].map(key=>({key,fields:[]}));
@@ -105,9 +106,12 @@
     return '<div class="ks-pdp-combined-specs" id="tabs-2"><h2>Характеристики</h2>'+part.search+rows+part.nothing+'</div>';
   }
   function tabs(){
+    const empty=part.emptyReviews?.replaceAll('{id}',id).replace('{route}',text(location.pathname))
+      .replace('{area}',()=>text(data['Рекомендуемая площадь']||'уточняется')) ||
+      '<div class="product-tabs__content ks-pdp-reviews ks-own-reviews" id="tabs-ks-reviews"><p class="ks-own-review-hint">Пока нет отзывов о товаре.</p></div>';
     return '<div class="product-tabs ks-pdp-tabs">'+part.tabs+'<div class="product-tabs__content" id="tabs-1">'+intro+specifications()+'</div>'+
       '<div class="product-tabs__content ks-pdp-analogs" id="tabs-ks-analogs" aria-live="polite"><ul class="ks-pdp-analog-list ks-pdp-analog-rail"></ul></div>'+
-      '<div class="product-tabs__content ks-pdp-reviews" id="tabs-ks-reviews"><p class="ks-equipment-empty">Пока нет отзывов.</p></div></div>';
+      empty+'</div>';
   }
   function alternative(p) {
     const title=text(p.title), link=text(p.url);
@@ -115,13 +119,13 @@
     const regular=p.price?'<del class="ks-pdp-analog-price-old">'+money(Math.round(Math.round(p.price*100)*115/10000))+'</del>':'';
     const badge=p.price&&campaign?'<span class="ks-pdp-analog-sale">РАСПРОДАЖА</span>':'';
     const button=p.price?'<a class="ks-pdp-analog-cart" href="'+base+'category/cart/?add='+p.id+'" rel="nofollow">'+part.cartIcon+'В корзину</a>':
-      '<a class="ks-pdp-analog-cart" href="'+link+'">Подробнее</a>';
+      '';
     return '<li class="ks-pdp-analog-item"><article class="ks-pdp-analog-card"><div class="ks-pdp-analog-top">'+badge+
       '</div><div class="ks-pdp-analog-photo" data-ks-analog-id="'+p.id+'"><a href="'+link+'" tabindex="-1" aria-hidden="true">'+
       '<img src="'+text(p.thumb)+'" alt="" loading="lazy" decoding="async"></a></div>'+
       '<a class="ks-pdp-analog-name" href="'+link+'">'+title+'</a>'+button+
       '<div class="ks-pdp-analog-purchase"><p class="ks-pdp-analog-price'+(p.price?' ks-pdp-analog-price--sale':'')+'">'+
-      '<ins class="ks-pdp-analog-price-current">'+current+'</ins>'+regular+'</p></div></article></li>';
+      '<ins class="ks-pdp-analog-price-current">'+current+'</ins>'+regular+'</p></div>'+(p.catalogMeta||'')+'</article></li>';
   }
   const main='<div class="page" role="main" id="main-content"><div class="container">'+crumbs+
     '<div class="product-card ks-pdp-enhanced ks-pdp-has-buy-layout" data-ks-product-card="'+id+'" data-ks8-product="8" data-ks8-view="p-layout">'+
