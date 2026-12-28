@@ -1016,7 +1016,7 @@ const text=(el)=>el?.textContent?.replace(/\s+/g,' ').trim()||'',pathOf=(x)=>{tr
 const clean=(r)=>{let id=String(r?.id||''),path=pathOf(r?.path);return /^\d{1,8}$/.test(id)&&path?{id,path,name:String(r.name||'').slice(0,300),img:imgOf(r.img||'')}:null};
 function read(){try{let arr=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(arr)?arr.map(clean).filter(Boolean).filter((v,i,a)=>a.findIndex(x=>x.id===v.id)===i).slice(0,MAX):[]}catch{return []}}
 let list=read();let app,cat='',diff=false,pinned=new Map(),products=new Map(),inflight=new Map();
-const SNAP_KEY=KEY+':snapshots:catalog-2',SNAP_TTL=5*60*1000;
+const SNAP_KEY=KEY+':snapshots:catalog-3',SNAP_TTL=5*60*1000;
 function snapContext(){return document.querySelector('[aria-label^="Выбрать город"]')?.getAttribute('aria-label')||''}
 function snapRead(){try{const d=JSON.parse(localStorage.getItem(SNAP_KEY)||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}catch{return {}}}
 function safeCart(href,id){try{const u=new URL(href||'',location.origin);return u.origin===location.origin&&u.pathname==='/klimat5ervis/category/cart/'&&u.searchParams.get('add')===id?u.pathname+u.search:''}catch{return ''}}
