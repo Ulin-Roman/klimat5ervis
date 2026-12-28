@@ -16,7 +16,7 @@ field=group=results=header=drawer=null;
 }
 function show(event){
 const input=event.target;
-if(!(input instanceof HTMLInputElement)||input.type!=="search"||input.closest("dialog"))return;
+if(!(input instanceof HTMLInputElement)||input.type!=="search"||input.closest("dialog,.ks-field-select"))return;
 const box=input.closest("form,.kj-search,.ks-pdp-spec-toolbar,[role=search]")||input.parentElement;
 if(!box||!input.getClientRects().length)return;
 const menu=input.closest("#ks-modern-menu");

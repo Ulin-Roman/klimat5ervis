@@ -152,7 +152,7 @@
       const quick=['nastennye-split-sistemy','multi-split-sistemy','brizery-i-ventilyatsiya','teplovye-nasosy'];
       addGroup('Разделы каталога',quick.map(id=>sections.find(s=>s[0]===id)).filter(Boolean).map(s=>['/klimat5ervis/category/'+s[0]+'/',s[1],'']),true);
       addGroup('Поиск по брендам',['Ballu','Haier','MDV','Midea','Energolux','Hisense'].map(brand=>['/klimat5ervis/category/?q='+encodeURIComponent(brand)+'&sort=relevance',brand,'']),true);
-      addGroup('Подборка товаров',products.slice(0,3).map(p=>[p.url,p.title,[p.brand,p.sku?'Арт. '+p.sku:'',p.price>0?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(p.price)+' ₽':'Цена по запросу'].filter(Boolean).join(' · '),p.thumb]));
+      addGroup('Подборка товаров',products.slice(0,3).map(p=>[p.url,p.title,[p.brand,p.sku?'Арт. '+p.sku:'',p.price>0?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(p.price)+' ₽':'Уточняйте цену'].filter(Boolean).join(' · '),p.thumb]));
       if(pending){const status=document.createElement('div');status.className='ks-search-group-title';status.textContent='Подбираем товары…';panel.append(status);}
       const all=link('/klimat5ervis/category/','Весь каталог','');all.classList.add('ks-search-all');panel.append(all);
       panel.hidden=false;input.setAttribute('aria-expanded','true');
@@ -166,7 +166,7 @@
       input.removeAttribute('aria-activedescendant');
       panel.replaceChildren();delete panel.dataset.ksStarter;
       addGroup('Разделы',local.map(s=>['/klimat5ervis/category/'+s[0]+'/',s[1],'']));
-      addGroup('Товары',products.map(p=>[p.url,p.title,[p.brand,p.sku?'Арт. '+p.sku:'',p.price>0?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(p.price)+' ₽':'Цена по запросу'].filter(Boolean).join(' · '),p.thumb]));
+      addGroup('Товары',products.map(p=>[p.url,p.title,[p.brand,p.sku?'Арт. '+p.sku:'',p.price>0?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(p.price)+' ₽':'Уточняйте цену'].filter(Boolean).join(' · '),p.thumb]));
       const all = link(allResults(form, raw), 'Показать все результаты', '');
       all.classList.add('ks-search-all');
       if (pending || (!products.length && !local.length)) {

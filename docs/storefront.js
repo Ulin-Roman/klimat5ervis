@@ -9,6 +9,8 @@
     if (!search || !header.querySelector('.ks-shell-utility-contact')) return;
     const desktop = matchMedia('(min-width: 1101px)');
     const upperRow = '.ks-shell-utility-links, .ks-shell-city-trigger--desktop';
+    const menu = header.querySelector('#ks-header-catalog');
+    const panel = menu?.querySelector('#ks-catalog-panel');
     let compact = false, frame;
     function measure() {
       if (!desktop.matches) return;
@@ -20,9 +22,17 @@
       // The sticky element retains its space in the document, even on short pages.
       const active = desktop.matches && window.scrollY > (compact ? 28 : 84) &&
         !header.querySelector(':is(' + upperRow + '):focus-within');
-      if (active === compact) return;
-      compact = active;
-      header.toggleAttribute('data-compact', compact);
+      if (active !== compact) {
+        compact = active;
+        header.toggleAttribute('data-compact', compact);
+      }
+      if (panel && desktop.matches && menu.open) {
+        // Leave the last menu link accessible with or without the seasonal banner.
+        const space = window.innerHeight - panel.getBoundingClientRect().top - 12;
+        panel.style.maxHeight = Math.max(0, Math.floor(space)) + 'px';
+      } else if (panel?.style.maxHeight) {
+        panel.style.removeProperty('max-height');
+      }
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -34,6 +44,10 @@
     window.addEventListener('resize', resize, {passive:true});
     window.addEventListener('pageshow', resize);
     header.addEventListener('focusout', schedule);
+    menu?.addEventListener('toggle', schedule);
+    header.addEventListener('transitionend', event => {
+      if (event.target === header && event.propertyName === 'top') schedule();
+    });
     measure();
     update();
   }
@@ -75,24 +89,74 @@
   const slug = s => String(s??'').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'');
   const nativeFetch = window.fetch.bind(window);
   const json = (obj,status=200)=>new Response(JSON.stringify(obj),{status,headers:{'Content-Type':'application/json; charset=utf-8'}});
-  const get = path=>nativeFetch(base+path,{credentials:'omit',cache:'default'}).then(r=>{
+  const get = path=>nativeFetch(base+path,{credentials:'omit',cache:'no-cache'}).then(r=>{
     if(!r.ok) throw Error(path+' '+r.status); return r.json();
   });
+  async function departments() {
+    const list=find('#ks-catalog-panel .ks-catalog-list');
+    if(!list)return;
+    const entries=await get('data/departments.json');
+    for (const {path,title,photo} of entries) {
+      const item=node('li'), a=link('',base.slice(0,-1)+path,'ks-catalog-item');
+      const art=node('span',null,'ks-catalog-art'), image=node('img');
+      image.loading='lazy';image.src=photo;image.width=120;image.height=90;image.alt='';
+      art.setAttribute('aria-hidden','true');art.append(image);
+      a.append(art,node('span',title,'ks-catalog-label'));
+      item.append(a);list.append(item);
+    }
+  }
   let inventory;
   const catalog=()=>inventory||=(get('data/catalog.json').then(db=>{
     const products={};
     for (const [k,r] of Object.entries(db.products)) {
-      const [title,url,sku,price,thumb,brandId,inverter,capacity,wifi]=r;
+      const [title,url,sku,price,thumb,brandId,inverter,capacity,wifi,features]=r;
       const brand=db.brands[brandId]||'';
-      products[k]={id:+k,title,url,sku,price,thumb,brandId,inverter,capacity,wifi,brand,words:slug(title+' '+brand+' '+sku)};
+      products[k]={id:+k,title,url,sku,price,thumb,brandId,inverter,capacity,wifi,brand,features,words:slug(title+' '+brand+' '+sku)};
     }
     return {products,order:db.order,brands:db.brands};
   }).catch(e=>{inventory=null;throw e;}));
   const cardFiles=new Map();
+  const quote = 'Уточняйте цену';
+  // The new cards use the same product record as the detail page and filters.
+  function productCard(p) {
+    const article=node('article',null,'product');
+    article.dataset.miniId=p.id;
+    const image=link('',p.url,'product-image shot');
+    image.dataset.ksCatalogItemId=p.id;
+    const photo=node('img');
+    photo.loading='lazy';photo.decoding='async';photo.src=p.thumb;photo.alt=p.title;
+    image.append(photo);
+    const title=node('h2');title.append(link(p.title,p.url));
+    const meta=node('div',null,'ks-catalog-meta ks-model-meta');
+    const sku=node('button',p.sku,'sku');
+    sku.type='button';sku.dataset.ksCopySku=p.sku;
+    sku.title='Скопировать артикул '+p.sku;sku.setAttribute('aria-label',sku.title);
+    sku.append(node('span',null,'ks-sku-copy-icon'));
+    meta.append(sku);
+    const details=node('dl',null,'card-facts');
+    details.dataset.ksSpecs='native-detailed';details.dataset.ksSummary='compact-v1';
+    for (const [k,v] of p.features) {
+      const row=node('div');
+      row.append(node('dt',k),node('dd',v));details.append(row);
+    }
+    const bottom=node('div',null,'bottom'),actions=node('div',null,'actions');
+    const price=node('strong',p.price?cash(p.price):quote,'price');
+    if (!p.price) price.style.fontSize='16px';
+    const action=p.price?link('В корзину',bag+'?add='+p.id+'&count=1','btn'):link('Подробнее',p.url,'btn secondary');
+    action.setAttribute('aria-label',action.textContent+' — '+p.title);
+    if (p.price) action.rel='nofollow';
+    actions.append(action);bottom.append(price,actions);
+    article.append(image,title,meta,details,bottom);
+    return article;
+  }
   async function cards(ids) {
+    const db=await catalog();
     return Promise.all(ids.map(async id => {
+      if (db.products[id]?.features) return productCard(db.products[id]);
       const batch = +id%32;
-      if(!cardFiles.has(batch)) cardFiles.set(batch,get('data/cards-'+batch+'.json'));
+      if(!cardFiles.has(batch)) cardFiles.set(batch,get('data/cards-'+batch+'.json').catch(err=>{
+        cardFiles.delete(batch);throw err;
+      }));
       const src=(await cardFiles.get(batch))[id];
       if(!src) throw Error('Card unavailable');
       const t=document.createElement('template');t.innerHTML=src;
@@ -124,6 +188,10 @@
     const ids=read('favorite',[]);
     return Array.isArray(ids)?ids.filter(x=>/^\d+$/.test(x)):[];
   }
+  window.klimatPreviewCount=async url=>{
+    const {pathname,searchParams}=new URL(url,location.href);
+    return matches(await catalog(),cleanPath(pathname),searchParams).length;
+  };
   window.klimatPreviewPage=async(page,pageSize)=>{
     const db=await catalog();
     const list=matches(db,document.body.dataset.storeRoute,new URLSearchParams(location.search));
@@ -155,7 +223,7 @@
     if(/catalog-price-bounds-[^/]+\.php$/i.test(url.pathname)){
       const db=await catalog(),scope=args.get('scope')||'';
       const prices=matches(db,scope?'/category/'+scope+'/':'/category/',new URLSearchParams()).map(p=>p.price).filter(Boolean);
-      return json({min:Math.min(...prices),max:Math.max(...prices)});
+      return json(prices.length?{min:Math.min(...prices),max:Math.max(...prices)}:{min:null,max:null});
     }
     if(/site-reviews-api\.php/i.test(url.pathname)){
       if((options.method||'GET').toUpperCase()!=='GET')return json({success:false,message:info},405);
@@ -206,8 +274,11 @@
     if(value>0)items[id]=count(value);else delete items[id];
     write('cart',items);counters();
   }
-  function add(id,amount){
+  async function add(id,amount){
     if(!/^\d+$/.test(id))return;
+    const product=(await catalog()).products[id];
+    if(!product)return;
+    if(!product.price){location.assign(product.url);return;}
     quantity(id,(cartRows()[id]||0)+count(amount));modal('Товар добавлен в корзину!',true);
   }
   async function renderCart(){
@@ -220,10 +291,11 @@
     const table=node('div',null,'ks-preview-basket');
     const cols=node('div',null,'ks-preview-row ks-preview-titles');
     for(const text of ['Товар','','Кол-во','Цена за шт.','Сумма',''])cols.append(node('span',text));
-    table.append(cols);let total=0,amount=0;
+    table.append(cols);let total=0,amount=0,hasQuotes=false;
     for(const id of ids){
       const p=db.products[id];if(!p)continue;
       const qty=bagData[id];amount+=qty;total+=qty*p.price;
+      if(!p.price)hasQuotes=true;
       const row=node('div',null,'ks-preview-row');
       const thumb=link('',p.url), pic=node('img');pic.alt=p.title;pic.src=p.thumb;thumb.append(pic);
       const controls=node('div',null,'ks-preview-qty');
@@ -234,10 +306,10 @@
       field.addEventListener('change',()=>adjust(count(field.value)));
       controls.append(less,field,more);
       const del=button('×',()=>adjust(0),'ks-preview-delete');del.setAttribute('aria-label','Удалить '+p.title);
-      row.append(thumb,link(p.title,p.url),controls,node('span',cash(p.price)),node('strong',cash(qty*p.price)),del);table.append(row);
+      row.append(thumb,link(p.title,p.url),controls,node('span',p.price?cash(p.price):quote),node('strong',p.price?cash(qty*p.price):'—'),del);table.append(row);
     }
     const totals=node('div',null,'ks-preview-row ks-preview-totals');
-    for (const t of ['','Итого',amount,'',cash(total),''])totals.append(node('strong',t));
+    for (const t of ['','Итого',amount,'',hasQuotes?quote:cash(total),''])totals.append(node('strong',t));
     table.append(totals);contents.append(table,button('Оформить заказ',()=>modal('Оформление заказа'),'ks-preview-btn'));
   }
   function updateFavs(){
@@ -256,9 +328,15 @@
     if(!saved.length)return;
     const root=find('#main-content .content');if(!root)return;
     const grid=node('div',null,'grid ks-preview-favorite');grid.id='ks-catalog-products';
-    const content=await cards(saved);
+    const db=await catalog();
+    const content=await cards(saved.filter(id=>db.products[id]));
     for(const card of content) {
       card.classList.add('ks-favorite-catalog-card');
+      const cost=find('.bottom .price',card), item=db.products[card.dataset.miniId];
+      if(cost && item?.price) {
+        cost.replaceChildren(node('span',cash(item.price),'ks-catalog-sale-current'),
+          node('del',cash(Math.round(Math.round(item.price*100)*115/10000)),'ks-catalog-sale-old'));
+      }
       const remove=button('♥',()=>{write('favorite',selectedFav().filter(k=>k!==card.dataset.miniId));card.remove();counters();if(!selectedFav().length)location.reload();},'ks-preview-heart');
       remove.setAttribute('aria-label','Удалить из избранного');card.append(remove);
     }
@@ -373,6 +451,7 @@
   });
   document.addEventListener('DOMContentLoaded',()=>{
     const params=new URLSearchParams(location.search);
+    departments().catch(()=>{});
     counters();
     const path=document.body.dataset.storeRoute||cleanPath(location.pathname);
     if(location.pathname===bag) renderCart();

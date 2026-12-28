@@ -1,0 +1,77 @@
+/* Additional products, using the storefront's shared navigation and palette. */
+.ac-details { color:#172c39; background:white; --ac-line:#dce6ef; --ac-blue:#0c6bff; --ac-muted:#526b7a; }
+.ac-details .ac-main { margin:0 auto 72px; max-width:1424px; padding:0 20px; }
+.ac-trail,.ac-byline,.ac-details .product-card__buttons,.ac-strip,.ac-stock,.ac-details .sku { display:flex; align-items:center; }
+.ac-trail { flex-wrap:wrap; gap:4px 10px; padding:24px 0; color:var(--ac-muted); font-size:14px; }
+.ac-trail a+a::before { content:"›"; color:#879aa8; margin-right:10px; }
+.ac-trail a:hover,.ac-details .ac-service a:hover { color:var(--ac-blue); }
+.ac-details .ac-main h1 { font-size:clamp(23px,2.2vw,34px); font-weight:700; line-height:1.28; margin:4px 0 14px; overflow-wrap:anywhere; }
+.ac-main h2 { font-size:23px; margin:0 0 18px; line-height:1.3; }
+.ac-byline { gap:22px; color:var(--ac-muted); font-size:14px; }
+.ac-main .ac-stock { color:#117848; gap:7px; }
+.ac-stock::before { content:""; width:7px; height:7px; border-radius:50%; background:#1cb874; }
+.ac-details .ac-byline .sku { gap:6px; background:none; color:inherit; font:inherit; padding:3px; border:0; cursor:pointer; position:relative; }
+.ac-byline .sku::before { content:"Артикул"; }
+.ac-byline .sku:hover { color:var(--ac-blue); }
+.ac-overview { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(318px,.95fr); gap:clamp(20px,3vw,54px); align-items:start; margin:26px 0 44px; padding-top:32px; border-top:1px solid var(--ac-line); }
+.ac-main .gallery { margin:0; padding:14px; border-radius:15px; min-width:0; }
+.ac-stage { display:grid; place-items:center; width:100%; height:clamp(265px,24vw,365px); cursor:zoom-in; overflow:hidden; }
+.ac-stage img,.ac-strip img { display:block; width:100%; height:100%; max-height:inherit; object-fit:contain; min-height:0; }
+.ac-stage img { height:clamp(265px,24vw,365px); }
+.ac-strip { justify-content:center; gap:8px; margin-top:20px; }
+.ac-strip[hidden],.ac-strip button[hidden] { display:none; }
+.ac-strip button { width:min(17%,72px); border:1px solid var(--ac-line); background:white; height:58px; border-radius:9px; padding:6px; cursor:pointer; }
+.ac-strip button[aria-pressed=true] { border-color:var(--ac-blue); box-shadow:0 0 0 1px var(--ac-blue); }
+.ac-main dl { margin:0; font-size:15px; }
+.ac-main dl>div { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:baseline; gap:14px; padding:13px 0; border-bottom:1px solid #e8eff5; line-height:1.45; }
+.ac-main dt { color:var(--ac-muted); }
+.ac-main dd { margin:0; text-align:right; overflow-wrap:anywhere; }
+.ac-main .ac-summary h2 { font-size:19px; margin:5px 0 12px; }
+.ac-scroll { display:inline-block; margin-top:20px; color:#075fcc; text-decoration:none; font-size:15px; }
+.ac-scroll span { margin-left:5px; }
+.ac-main .ks-pdp-purchase { padding:clamp(16px,1.7vw,25px); border:1px solid var(--ac-line); border-radius:15px; box-shadow:0 6px 22px #1f3a5709; }
+.ac-main .product-card__price { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 12px; margin:0 0 20px; font-size:clamp(22px,1.65vw,27px); line-height:1.22; font-weight:700; }
+.ac-main .product-card__price ins { white-space:nowrap; color:#e51b23; text-decoration:none; font-size:clamp(25px,1.9vw,33px); }
+.ac-main .product-card__price del { white-space:nowrap; font-size:18px; color:var(--ac-muted); font-weight:400; }
+.ac-main .product-card__buttons { gap:8px; }
+.ac-main .ac-order { min-width:0; display:flex; justify-content:center; align-items:center; flex:1 1 auto; height:50px; border-radius:11px; background:var(--ac-blue); font-weight:700; line-height:1.15; padding:0 10px; font-size:16px; }
+.ac-main .ac-order:hover { background:#0656d8; color:white; }
+.ac-details .ac-main .product-card__buttons button { display:grid; place-items:center; padding:0; border:1px solid var(--ac-line); border-radius:11px; color:#49677d; width:46px; height:50px; flex:0 0 46px; background:white; cursor:pointer; }
+.ac-details .ac-main .product-card__buttons button:is(:hover,[aria-pressed=true]) { color:#0765ee; border-color:#83b7fa; background:#f0f7ff; }
+.ac-main .product-card__buttons svg { display:block; width:23px; height:23px; }
+.ac-main .product-card__buttons .product-card__wish-list-link[aria-pressed=true] svg { color:#df2836; fill:currentColor; }
+.ac-service { display:grid; margin-top:21px; gap:14px; border-top:1px solid var(--ac-line); padding-top:18px; font-size:15px; line-height:1.4; }
+.ac-service a { display:flex; justify-content:space-between; gap:8px; }
+.ac-service a span { color:var(--ac-blue); }
+.ac-main #tabs-2 { display:block; max-width:895px; scroll-margin-top:135px; }
+.ac-main #tabs-2 h2 { font-size:clamp(23px,2.15vw,30px); }
+.ac-main #tabs-2 dl { font-size:16px; }
+.ac-zoom { width:min(900px,96vw); max-width:96vw; background:white; border:0; border-radius:16px; padding:30px; }
+.ac-zoom::backdrop { background:rgba(12,31,44,.67); }
+.ac-zoom img { width:100%; height:76vh; object-fit:contain; }
+.ac-zoom button { position:absolute; right:12px; top:12px; background:#eff5fa; color:#223747; border-radius:50%; width:42px; height:42px; border:0; font:25px/1 sans-serif; cursor:pointer; }
+@media (max-width:1070px) {
+  .ac-overview { grid-template-columns:minmax(0,1fr) minmax(310px,.8fr); gap:28px; }
+  .ac-overview .gallery { grid-row:1/3; }
+  .ac-main .ks-pdp-purchase { grid-column:2; grid-row:1; }
+  .ac-main .ac-summary { grid-column:2; }
+}
+@media (max-width:720px) {
+  .ac-details .ac-main { padding:0 16px; margin-bottom:40px; }
+  .ac-trail { font-size:12px; padding:17px 0 12px; gap:5px 7px; }
+  .ac-trail a+a::before { margin-right:7px; }
+  .ac-details .ac-main h1 { font-size:21px; }
+  .ac-main .gallery { padding:8px; }
+  .ac-overview { display:flex; flex-direction:column; align-items:stretch; gap:23px; padding-top:18px; margin:16px 0 24px; }
+  .ac-overview .ac-summary { display:none; }
+  .ac-stage,.ac-stage img { height:min(48vw,295px); }
+  .ac-strip { margin-top:12px; }
+  .ac-strip button { height:47px; }
+  .ac-main .ks-pdp-purchase { padding:16px; }
+  .ac-main .product-card__price { margin-bottom:15px; }
+  .ac-main #tabs-2 dl { font-size:14px; }
+  .ac-main dl>div { gap:10px; padding:12px 0; }
+  .ac-main dt { overflow-wrap:anywhere; }
+  .ac-main .ac-order { font-size:15px; }
+  .ac-main .product-card__buttons { gap:6px; }
+}

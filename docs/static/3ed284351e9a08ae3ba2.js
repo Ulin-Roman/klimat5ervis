@@ -1,7 +1,7 @@
 (function () {
     'use strict';
     function decorate() {
-        if (Date.now() >= 1798750800000) return;
+        /* Prices remain visible after the seasonal promotion. */
         var fmt = new Intl.NumberFormat('ru-RU');
         function add(price, anchor, label) {
             if (!price || !anchor || price.querySelector('del')) return false;
@@ -21,7 +21,7 @@
             var badge = document.createElement('span');
             badge.className = 'ks-home-sale-badge';
             badge.textContent = label;
-            anchor.prepend(badge);
+            if (Date.now() < 1798750800000) anchor.prepend(badge);
             return true;
         }
         var feature = document.querySelector('.mh-feature .mh-feature-info');

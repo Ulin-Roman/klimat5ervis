@@ -2,10 +2,10 @@
     'use strict';
     function start() {
         var shelf = document.querySelector('.additional-goods--watched');
-        if (!shelf || Date.now() >= 1798750800000) return;
+        if (!shelf) return;
         var fmt = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:2});
         function decorate() {
-            if (Date.now() >= 1798750800000) return;
+            /* Prices remain visible after the seasonal promotion. */
             shelf.querySelectorAll('.additional-goods__card').forEach(function(card) {
                 var top = card.querySelector('.product-item__top');
                 var price = card.querySelector('.product-item__price');
@@ -24,7 +24,7 @@
                 var badge = document.createElement('span');
                 badge.className = 'ks-watched-sale-badge';
                 badge.textContent = 'РАСПРОДАЖА';
-                top.prepend(badge);
+                if (Date.now() < 1798750800000) top.prepend(badge);
             });
         }
         decorate();

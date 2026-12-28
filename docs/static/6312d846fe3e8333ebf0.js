@@ -1,7 +1,7 @@
 (function () {
     'use strict';
     function decorateCatalogSale(root) {
-        if (Date.now() >= 1798750800000) return;
+        /* Prices remain visible after the seasonal promotion. */
         var catalog = root.querySelector('#ks-catalog-products') || root.querySelector('#main .layout .grid:has(> article.product)');
         if (!catalog) return;
         var formatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
@@ -27,7 +27,7 @@
                 badge.className = 'ks-catalog-sale-badge';
                 badge.textContent = 'РАСПРОДАЖА';
                 price.replaceChildren(current, old);
-                card.appendChild(badge);
+                if (Date.now() < 1798750800000) card.appendChild(badge);
                 card.classList.add('ks-catalog-sale');
             });
         }

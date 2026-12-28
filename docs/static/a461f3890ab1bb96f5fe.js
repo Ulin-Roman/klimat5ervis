@@ -175,7 +175,7 @@
         wrapper.parentElement === grid.parentElement;
     }
 
-    var filtered = FILTER_NAMES.some(function (name) {return !!contextURL.searchParams.get(name);});
+    var filtered = typeof window.klimatPreviewPage === 'function' || FILTER_NAMES.some(function (name) {return !!contextURL.searchParams.get(name);});
     function pageURL(page) {
       var result = new URL(contextURL.href);
       result.pathname = '/klimat5ervis' + document.body.dataset.storeRoute;
