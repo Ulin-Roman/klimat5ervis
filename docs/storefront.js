@@ -117,12 +117,44 @@
   }).catch(e=>{inventory=null;throw e;}));
   const cardFiles=new Map();
   const quote = 'Уточняйте цену';
+  // Resolve only within the model's own subcategory. Load the catalogue on demand.
+  window.klimatAlternatives = async (id, path) => {
+    const {products,order}=await catalog(), source=products[id];
+    if (!source || !order[path]) return [];
+    const value=(p,pattern)=>{
+      const field=p.features?.find?.(pair=>pattern.test(pair[0]));
+      return Number(String(field?.[1]??'').match(/\d+(?:[,.]\d+)?/)?.[0]?.replace(',','.'))||0;
+    };
+    const area=/площадь/i, power=/мощность охлаждения|холодопроизводительность|мощность обогрева|тепловая мощность|расход воздуха|производительность/i;
+    const a=value(source,area), b=value(source,power);
+    const gap=(x,y)=>!x?0:!y?1:Math.abs(x-y)/Math.max(x,y);
+    return order[path].map(k=>products[k]).filter(p=>p && p.id!==source.id)
+      .map(p=>({p,score:4*gap(a,value(p,area))+3*gap(b,value(p,power))+
+        gap(source.price,p.price)+(source.inverter?.[0]&&p.inverter?.[0]!==source.inverter[0]?0.23:0)+
+        (source.brandId===p.brandId?0:0.04)}))
+      .sort((a,b)=>a.score-b.score).slice(0,6).map(({p})=>p);
+  };
+  window.klimatGallerySources = images => {
+    if (!Array.isArray(images)) return [];
+    const result=[];
+    for (let path of images) {
+      if (typeof path!=='string') continue;
+      path=path.replace(/^https:\/\/cdn2\.mircli\.ru\/_next\/img\/media\//,'').split('?')[0];
+      if (!/^\d+\/[^/?#\\]+$/.test(path) || path.includes('..')) continue;
+      let name;
+      try { name=decodeURIComponent(path); } catch { continue; }
+      if (/media[-_]?library|certif|sertif|дилер|dealer|diler|сертиф|mircli|миркли|гаранти|garant|warrant|promo|banner|диплом|докуме/i.test(name)) continue;
+      const url='https://cdn2.mircli.ru/_next/img/media/'+path+'?w=520&h=520&fit=fit&q=92&f=webp&dpr=2';
+      if (!result.includes(url)) result.push(url);
+    }
+    return result;
+  };
   // Both the catalogue and favourites read slides from the matching local product page.
   window.klimatPreviewPhotos = (root, id, cover, limit) => {
     if (!/^1\d{6}$/.test(id)) return null;
     const gallery = root.querySelector('.ac-main [data-ks-product-card="'+id+'"] .gallery[data-images]');
     if (!gallery || gallery.querySelector('.ac-stage img')?.getAttribute('src') !== cover) return null;
-    const images = JSON.parse(gallery.dataset.images);
+    const images = window.klimatGallerySources(JSON.parse(gallery.dataset.images));
     if (!Array.isArray(images) || !images.length) return null;
     const slides = ['']; // The first slide already has a local WebP cover.
     for (const source of images.slice(1)) {
@@ -381,7 +413,7 @@
     grid.setAttribute('aria-busy','true');grid.classList.add('ks-preview-loading');
     try{
       const db=await catalog(), list=matches(db,path,params);
-      const pages=Math.max(1,Math.ceil(list.length/24)), page=Math.min(pages,count(params.get('page')));
+      const pages=Math.max(1,Math.ceil(list.length/24)), page=Math.min(pages,Math.max(1,Math.floor(Number(params.get('page'))||1)));
       const ids=list.slice((page-1)*24,page*24).map(p=>p.id);
       const nodes=await cards(ids);
       if(!nodes.length)nodes.push(node('p','По вашему запросу ничего не найдено. Попробуйте изменить параметры поиска.','ks-preview-none'));
