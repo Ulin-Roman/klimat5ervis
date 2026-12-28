@@ -128,7 +128,8 @@
     for (const source of images.slice(1)) {
       if (typeof source !== 'string' || !source.startsWith('https://cdn2.mircli.ru/_next/img/media/')) continue;
       const url = new URL(source);
-      if (!/^\/_next\/img\/media\/\d+\//.test(url.pathname)) continue;
+      if (!/^\/_next\/img\/media\/\d+\/[^/]+$/.test(url.pathname) ||
+          /media[-_]?library|certif|sertif|dealer|diler|mircli|promo|banner/i.test(url.pathname)) continue;
       url.search = 'w=410&h=330&fit=fit&q=86&f=webp';
       if (!slides.includes(url.href)) slides.push(url.href);
       if (slides.length === limit) break;

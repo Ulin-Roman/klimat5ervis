@@ -6,7 +6,8 @@
   const cover = stage.querySelector('img');
   const local = cover.src;
   const sources = JSON.parse(gallery.dataset.images || '[]')
-    .filter(url => url.startsWith('https://cdn2.mircli.ru/_next/img/media/'));
+    .filter(url => typeof url === 'string' && /^https:\/\/cdn2\.mircli\.ru\/_next\/img\/media\/\d+\/[^/?]+(?:\?|$)/.test(url)
+      && !/media[-_]?library|certif|sertif|dealer|diler|mircli|promo|banner/i.test(url.split('/').pop()));
   const strip = document.createElement('div');
   strip.className = 'ac-strip';
   strip.setAttribute('role', 'group');
