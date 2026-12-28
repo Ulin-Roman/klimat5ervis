@@ -35,7 +35,10 @@
     '<a href="'+category+'">'+label+'</a>/<wbr><a data-ks-breadcrumb-brand="1" href="'+category+'?brand='+brandId+'">'+brand+
     '</a>/<wbr><span aria-current="page">'+title+'</span></p>';
   function gallery() {
-    const images=window.klimatGallerySources?.(JSON.parse(pick('[data-images]').dataset.images))||[];
+    // Request the same full pixels without a Content-DPR hint, so the zoom
+    // viewer measures the actual width rather than half the decoded width.
+    const images=(window.klimatGallerySources?.(JSON.parse(pick('[data-images]').dataset.images))||[])
+      .map(url=>url.replace('?w=520&h=520&fit=fit&q=92&f=webp&dpr=2','?w=1040&h=1040&fit=fit&q=92&f=webp'));
     if (!images.length) images.push(cover);
     let thumbs='', panels='';
     images.forEach((url,i)=>{
@@ -132,6 +135,38 @@
     '<div class="product-card__name product-card__name--mobile"><p class="product-card__title" role="heading" aria-level="1">'+title+'</p></div>'+
     gallery()+'<div class="product-card__right">'+details()+purchase()+summary()+'</div></div>'+tabs()+part.help+'</div></div>';
   page.outerHTML=part.header+main+part.footer;
+  // Keep the catalogue cover in the thumbnail strip. Replace the main view only
+  // once the larger file for this same item is available and fully decoded.
+  async function improveMainPhoto(){
+    const mainPhoto=document.querySelector('.product-card__gallery .gallery__item img[data-ks-photo-full]');
+    if(!mainPhoto || mainPhoto.getAttribute('src')!==cover) return;
+    const large=mainPhoto.getAttribute('data-ks-photo-full');
+    if(!large || large===cover || !large.startsWith('https://cdn2.mircli.ru/_next/img/media/')) return;
+    const image=new Image();
+    image.decoding='async';
+    image.referrerPolicy='no-referrer';
+    image.src=large;
+    try {
+      await Promise.all([image.decode(),mainPhoto.decode().catch(()=>{})]);
+      if(!image.naturalWidth || !mainPhoto.isConnected || mainPhoto.getAttribute('src')!==cover) return;
+      if(image.naturalWidth<=mainPhoto.naturalWidth && mainPhoto.naturalWidth){
+        mainPhoto.dataset.ksPhotoFull=cover;
+        return;
+      }
+      const restore=()=>{
+        mainPhoto.dataset.ksPhotoSource=cover;
+        mainPhoto.dataset.ksPhotoFull=cover;
+        mainPhoto.src=cover;
+      };
+      mainPhoto.addEventListener('error',restore,{once:true});
+      mainPhoto.referrerPolicy='no-referrer';
+      mainPhoto.dataset.ksPhotoSource=large;
+      mainPhoto.src=large;
+    } catch {
+      mainPhoto.dataset.ksPhotoFull=cover;
+    }
+  }
+  improveMainPhoto();
   const analogs=document.getElementById('tabs-ks-analogs');
   let loaded=false;
   async function showAlternatives(){
