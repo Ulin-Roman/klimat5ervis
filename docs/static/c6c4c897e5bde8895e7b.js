@@ -65,7 +65,7 @@
     parsed.innerHTML = html;
     var wrapper = parsed.content.querySelector('[data-ks-product-gallery="' + itemId + '"]');
     // Never treat a missing or unverified gallery as a one-photo product.
-    if (!wrapper) return null;
+    if (!wrapper) return window.klimatPreviewPhotos?.(parsed.content, itemId, catalogCover, dotCount) || null;
     var claimed = wrapper.getAttribute('data-ks-native-gallery-item');
     if (claimed && claimed !== itemId) return null;
     var gallery = wrapper.querySelector('.gallery') || wrapper;

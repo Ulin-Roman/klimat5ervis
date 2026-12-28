@@ -117,6 +117,24 @@
   }).catch(e=>{inventory=null;throw e;}));
   const cardFiles=new Map();
   const quote = 'Уточняйте цену';
+  // Both the catalogue and favourites read slides from the matching local product page.
+  window.klimatPreviewPhotos = (root, id, cover, limit) => {
+    if (!/^1\d{6}$/.test(id)) return null;
+    const gallery = root.querySelector('.ac-main [data-ks-product-card="'+id+'"] .gallery[data-images]');
+    if (!gallery || gallery.querySelector('.ac-stage img')?.getAttribute('src') !== cover) return null;
+    const images = JSON.parse(gallery.dataset.images);
+    if (!Array.isArray(images) || !images.length) return null;
+    const slides = ['']; // The first slide already has a local WebP cover.
+    for (const source of images.slice(1)) {
+      if (typeof source !== 'string' || !source.startsWith('https://cdn2.mircli.ru/_next/img/media/')) continue;
+      const url = new URL(source);
+      if (!/^\/_next\/img\/media\/\d+\//.test(url.pathname)) continue;
+      url.search = 'w=410&h=330&fit=fit&q=86&f=webp';
+      if (!slides.includes(url.href)) slides.push(url.href);
+      if (slides.length === limit) break;
+    }
+    return slides;
+  };
   // The new cards use the same product record as the detail page and filters.
   function productCard(p) {
     const article=node('article',null,'product');

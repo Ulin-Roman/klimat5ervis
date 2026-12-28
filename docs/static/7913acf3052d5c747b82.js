@@ -3,7 +3,7 @@
 
     var mouseAvailable = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
     var dotCount = 5;
-  var cardSelector = 'main a.product-image, .additional-goods--watched .product-item__img-box > a, #tabs-ks-analogs .ks-pdp-analog-photo';
+  var cardSelector = 'main a.product-image, .ks-preview-favorite a.product-image, .additional-goods--watched .product-item__img-box > a, #tabs-ks-analogs .ks-pdp-analog-photo';
   var enhanced = new WeakSet(), sharedGalleries = new Map(), sharedPhotos = new Map();
   var warmQueue = [], warming = 0, tasks = new WeakMap();
   function drain() {
@@ -65,7 +65,7 @@
     parsed.innerHTML = html;
     var wrapper = parsed.content.querySelector('[data-ks-product-gallery="' + itemId + '"]');
     // Never treat a missing or unverified gallery as a one-photo product.
-    if (!wrapper) return null;
+    if (!wrapper) return window.klimatPreviewPhotos?.(parsed.content, itemId, catalogCover, dotCount) || null;
     var claimed = wrapper.getAttribute('data-ks-native-gallery-item');
     if (claimed && claimed !== itemId) return null;
     var gallery = wrapper.querySelector('.gallery') || wrapper;
