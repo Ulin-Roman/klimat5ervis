@@ -123,9 +123,16 @@
     if (!source || !order[path]) return [];
     const value=(p,pattern)=>{
       const field=p.features?.find?.(pair=>pattern.test(pair[0]));
-      return Number(String(field?.[1]??'').match(/\d+(?:[,.]\d+)?/)?.[0]?.replace(',','.'))||0;
+      if (!field) return 0;
+      const n=Number(String(field[1]).match(/\d+(?:[,.]\d+)?/)?.[0]?.replace(',','.'))||0;
+      return /(?:,\s*|\d\s*)Вт$/i.test(field[0]) || /\d\s*Вт$/i.test(field[1]) ? n/1000 : n;
     };
-    const area=/площадь/i, power=/мощность охлаждения|холодопроизводительность|мощность обогрева|тепловая мощность|расход воздуха|производительность/i;
+    const area=/площадь/i;
+    // Compare the same physical quantity for every candidate, even if its other fields differ.
+    const cooling=/мощность охлаждения|холодопроизводительность/i;
+    const heating=/мощность обогрева|тепловая мощность|^мощность,\s*к?Вт$/i;
+    const flow=/воздухообмен|расход воздуха/i;
+    const power=[cooling,heating,flow,/производительность/i].find(pattern=>value(source,pattern)) || cooling;
     const a=value(source,area), b=value(source,power);
     const gap=(x,y)=>!x?0:!y?1:Math.abs(x-y)/Math.max(x,y);
     const matches=order[path].map(k=>products[k]).filter(p=>p && p.id!==source.id && (!source.kind || p.kind===source.kind))
